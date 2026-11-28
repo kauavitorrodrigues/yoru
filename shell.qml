@@ -28,7 +28,7 @@ ShellRoot {
     // Only instantiated while the picker is open (plus its fade-out), so the
     // window, model and carousel are freed when it is closed.
     LazyLoader {
-        active: Settings.modules.wallpaper.enabled && WallpaperState.loaded
+        active: Settings.modules.wallpaper.enabled && WallpaperState.loaded && !(Settings.layout.topbar.mode === "island" && Settings.modules.island.wallpaperInIsland)
         component: WallpaperOverlay {}
     }
 

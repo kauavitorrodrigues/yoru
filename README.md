@@ -215,6 +215,9 @@ Set `layout.topbar.mode` to `"island"` to replace the top bar with a macOS-style
 - `autoHide` — when `true`, the island is fully hidden and only appears while the cursor is at the top-center of the screen (an invisible strip `appearance.sizing.island.hotspotWidth` wide), hiding again shortly after it leaves. Same idea as the dock's `autoHide`. It also appears briefly for events, while recording, or while the popover is open. Defaults to `false`.
 - `monitor` — output name to show the island on (e.g. `"eDP-1"`); empty means the first screen.
 - `reserveSpace` — when `true`, the island reserves `sizing.island.idleHeight` pixels at the top of its monitor so tiled windows don't go under it. The zone stays fixed while the island expands. Has no effect with `autoHide`. Defaults to `false`.
+- `showTranscript` — when `false`, dictation shows only the waveform in the island, without the live text. Defaults to `true`.
+- `showWorkspace` — when `false`, the workspace number badge is hidden from the collapsed island views. Defaults to `true`.
+- `wallpaperInIsland` — when `true`, the wallpaper picker opens inside the island (arrows/Tab to move, Enter to apply, Esc to close) instead of the separate overlay. Requires `modules.wallpaper.enabled`. Defaults to `false`.
 - Manual control: `qs ipc call island toggle` (also `expand` / `collapse`).
 - Sizing lives in `appearance.sizing.island`: `idleHeight`, `idleWidth`, `radius`, `padding`, `maxWidth`, `openMargin` (popover padding), `flare` (size of the wave at the top corners; `0` for straight sides), `hiddenHeight` and `hotspotWidth`.
 

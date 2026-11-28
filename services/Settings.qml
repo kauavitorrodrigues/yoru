@@ -149,6 +149,9 @@ Singleton {
                     property string monitor: "" // "" = first screen
                     property bool reserveSpace: false // keep windows below the idle pill (ignored with autoHide)
                     property list<string> events: ["player", "volume", "network"]
+                    property bool showTranscript: true // live speech-to-text next to the waveform while dictating
+                    property bool showWorkspace: true // workspace number badge in the collapsed island
+                    property bool wallpaperInIsland: false // open the wallpaper picker inside the island instead of the overlay
                 }
                 property JsonObject workspaces: JsonObject {
                     property int defaultCount: 5
