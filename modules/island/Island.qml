@@ -3,6 +3,7 @@ import "../player/track"
 import "../speech/qml"
 import "../speech/state"
 import "../topbar/widgets"
+import "../wallpaper/state"
 import "../common"
 import qs.services
 import QtQuick
@@ -38,7 +39,11 @@ PanelWindow {
     readonly property bool opened: open || (cfg.expandOnHover && hovered)
     readonly property int workspaceId: Hyprland.focusedWorkspace?.id ?? 1
 
+    readonly property bool wallpaperPicker: cfg.wallpaperInIsland && Settings.modules.wallpaper.enabled && WallpaperState.visible
+
     readonly property string targetView: {
+        if (wallpaperPicker)
+            return "wallpapers";
         if (opened)
             return "popover";
         if (recording)
@@ -54,7 +59,7 @@ PanelWindow {
     // It hides again shortly after the cursor leaves, unless something is being shown.
     readonly property bool autoHide: cfg.autoHide
     property bool revealed: !autoHide
-    readonly property bool wantsVisible: !autoHide || hovered || opened || recording || current !== ""
+    readonly property bool wantsVisible: !autoHide || hovered || opened || recording || wallpaperPicker || current !== ""
 
     onAutoHideChanged: revealed = !autoHide
     onWantsVisibleChanged: {
@@ -118,6 +123,8 @@ PanelWindow {
             return popoverView;
         case "speech":
             return speechView;
+        case "wallpapers":
+            return wallpapersView;
         case "player":
             return playerView;
         case "volume":
@@ -133,7 +140,8 @@ PanelWindow {
 
     screen: Quickshell.screens.find(s => s.name === cfg.monitor) ?? Quickshell.screens[0]
     color: "transparent"
-    focusable: false
+    // Keyboard focus only while the wallpaper picker needs arrow keys / Enter / Esc.
+    focusable: wallpaperPicker
     aboveWindows: true
     // With reserveSpace, tiled windows start below the idle pill. The zone is
     // fixed at the idle height so windows don't jump while the pill expands
@@ -415,6 +423,7 @@ PanelWindow {
 
     // Current workspace number: always visible while collapsed so you never lose track of it.
     component WorkspaceBadge: Rectangle {
+        visible: root.cfg.showWorkspace
         implicitWidth: Math.max(22, label.implicitWidth + 12)
         implicitHeight: 20
         radius: height / 2
@@ -669,7 +678,7 @@ PanelWindow {
             }
 
             IslandText {
-                visible: SpeechState.partialTranscript !== ""
+                visible: root.cfg.showTranscript && SpeechState.partialTranscript !== ""
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(implicitWidth, 220)
                 text: SpeechState.partialTranscript
@@ -677,6 +686,12 @@ PanelWindow {
                 elide: Text.ElideLeft
             }
         }
+    }
+
+    Component {
+        id: wallpapersView
+
+        IslandWallpapers {}
     }
 
     // Opened popover: workspace switcher plus OS-style cards/tiles.
