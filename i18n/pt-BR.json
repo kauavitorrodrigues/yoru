@@ -1,0 +1,1340 @@
+{
+  "settings": {
+    "window": {
+      "title": "Yoru Settings"
+    }
+  },
+  "groups": {
+    "account": "Conta",
+    "shell": "Shell",
+    "layout": "Layout",
+    "modules": "Módulos",
+    "system": "Sistema"
+  },
+  "nav": {
+    "profile": "Perfil",
+    "general": "Geral",
+    "appearance": "Aparência",
+    "motion": "Movimento",
+    "topbar": "Barra superior",
+    "island": "Dynamic Island",
+    "dock": "Dock",
+    "workspaces": "Áreas de trabalho",
+    "displays": "Telas",
+    "player": "Player",
+    "wallpapers": "Papéis de parede",
+    "dictation": "Ditado por voz",
+    "performance": "Desempenho",
+    "advanced": "Avançado",
+    "sound": "Som",
+    "bluetooth": "Bluetooth",
+    "network": "Rede",
+    "shortcuts": "Atalhos de teclado"
+  },
+  "common": {
+    "search": "Buscar",
+    "back": "Voltar",
+    "forward": "Avançar",
+    "resetDefaults": "Restaurar padrões",
+    "resetSection": "Restaurar esta seção",
+    "restoreDefault": "Restaurar padrão",
+    "undo": "Desfazer",
+    "modified": "Alterado em relação ao padrão",
+    "comingSoon": "Esta página chega em uma fase futura.",
+    "restoredDefaults": "Padrões restaurados",
+    "add": "Adicionar",
+    "default": "Padrão",
+    "custom": "Personalizado",
+    "unit": {
+      "px": "px",
+      "s": "s",
+      "percent": "%",
+      "times": "×",
+      "ms": "ms"
+    },
+    "separator": ", ",
+    "none": "Nenhum",
+    "choose": "Escolher…",
+    "chooseFolder": "Escolher uma pasta",
+    "chooseFile": "Escolher um arquivo",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "close": "Fechar",
+    "apply": "Aplicar"
+  },
+  "profile": {
+    "summary_one": "Hyprland · {count} tela",
+    "summary_other": "Hyprland · {count} telas",
+    "edit": "Editar",
+    "group": {
+      "profile": "Perfil",
+      "photo": "Foto"
+    },
+    "name": {
+      "label": "Nome",
+      "description": "Aparece ao lado da sua foto na barra lateral. Deixe em branco para usar o nome de usuário do sistema."
+    },
+    "photo": {
+      "label": "Foto",
+      "none": "Sem foto",
+      "change": "Alterar…",
+      "remove": "Remover foto",
+      "fileMissing": "Arquivo não encontrado",
+      "linkFailed": "Não foi possível carregar o link"
+    },
+    "sheet": {
+      "title": "Foto",
+      "file": "Arquivo",
+      "link": "Link",
+      "imageUrl": "URL da imagem",
+      "imageFile": "Arquivo de imagem",
+      "urlPlaceholder": "https://example.com/foto.png",
+      "filePlaceholder": "Escolha uma imagem",
+      "filterImages": "Imagens",
+      "hint": "Cole o endereço de uma imagem.",
+      "hintFile": "Escolha uma imagem PNG, JPEG, WebP ou GIF.",
+      "invalidUrl": "Os links precisam começar com https://",
+      "loaded": "Carregada · {width} × {height} px",
+      "noteLink": "Apenas este endereço é salvo em settings.json.",
+      "noteFile": "Somente o caminho do arquivo é salvo em settings.json. Se você mover ou apagar o arquivo, a foto volta a mostrar suas iniciais.",
+      "tipGithub": "Dica: https://github.com/<usuário>.png usa o seu avatar do GitHub."
+    }
+  },
+  "subnav": {
+    "island": {
+      "shape": "Tamanho e forma"
+    },
+    "wallpapers": {
+      "size": "Tamanho do seletor"
+    },
+    "topbar": {
+      "size": "Tamanho da barra superior"
+    },
+    "dock": {
+      "size": "Tamanho do Dock"
+    },
+    "appearance": {
+      "customize": "Personalizar",
+      "themes": "Temas"
+    },
+    "motion": {
+      "timing": "Tempo"
+    }
+  },
+  "island": {
+    "note": {
+      "barMode": "Estas opções valem quando a barra superior está no modo Island."
+    },
+    "mode": {
+      "title": "Modo da barra",
+      "description": "A Island substitui a barra superior e se expande para mostrar eventos.",
+      "bar": "Barra",
+      "island": "Island"
+    },
+    "group": {
+      "behavior": "Comportamento",
+      "content": "Conteúdo",
+      "events": "Eventos"
+    },
+    "expandOnHover": {
+      "label": "Expandir ao passar o cursor",
+      "description": "Um clique sempre a abre."
+    },
+    "closeOnLeave": {
+      "label": "Fechar ao tirar o cursor",
+      "description": "Recolhe pouco depois que o cursor se afasta."
+    },
+    "autoHide": {
+      "label": "Ocultar automaticamente",
+      "description": "Aparece quando o cursor chega ao centro do topo da tela.",
+      "keywords": "ocultar esconder sumir revelar mostrar automático"
+    },
+    "reserveSpace": {
+      "label": "Reservar espaço",
+      "description": "Impede que as janelas deslizem por baixo da Island recolhida.",
+      "disabled": "Indisponível enquanto a Island se oculta automaticamente."
+    },
+    "autoCollapse": {
+      "label": "Recolher após",
+      "description": "Quanto tempo um evento fica aberto antes de a Island recolher."
+    },
+    "monitor": {
+      "label": "Monitor",
+      "description": "Em qual tela a Island aparece.",
+      "firstScreen": "Primeira tela"
+    },
+    "showWorkspace": {
+      "label": "Indicador de área de trabalho",
+      "description": "Mostra o número da área de trabalho atual na Island recolhida."
+    },
+    "showTranscript": {
+      "label": "Transcrição do ditado",
+      "description": "Mostra o texto ao vivo ao lado da onda enquanto você dita."
+    },
+    "wallpaperInIsland": {
+      "label": "Seletor de papel de parede na Island",
+      "description": "Abre o seletor de papel de parede dentro da Island, em vez de uma sobreposição em tela cheia."
+    },
+    "events": {
+      "label": "Mostrar na Island",
+      "description": "Eventos que abrem a Island por conta própria.",
+      "player": "Player",
+      "volume": "Volume",
+      "network": "Rede"
+    },
+    "shape": {
+      "label": "Tamanho e forma",
+      "description": "Altura, largura, raio, curva superior"
+    },
+    "shapePage": {
+      "collapsed": "Recolhida",
+      "hidden": "Oculta",
+      "expanded": "Expandida",
+      "height": "Altura",
+      "width": "Largura",
+      "radius": "Raio",
+      "flare": "Curva superior",
+      "flareDescription": "Onda côncava no encontro da Island com a borda da tela.",
+      "hiddenHeight": "Faixa visível",
+      "hiddenHeightDescription": "Altura da faixa fina que sobra enquanto está oculta.",
+      "hotspotWidth": "Largura da área de ativação",
+      "hotspotWidthDescription": "Largura da área no centro do topo que revela a Island.",
+      "padding": "Margem interna",
+      "paddingDescription": "Espaço interno da Island expandida.",
+      "maxWidth": "Largura máxima",
+      "openMargin": "Margem do popover",
+      "openMarginDescription": "Espaço interno quando um popover está aberto."
+    }
+  },
+  "general": {
+    "group": {
+      "window": "Janela de ajustes",
+      "language": "Idioma",
+      "about": "Sobre"
+    },
+    "shortcut": {
+      "label": "Abrir os ajustes",
+      "description": "Definido no hyprland.conf. Altere lá para usar outro atalho.",
+      "super": "Super"
+    },
+    "language": {
+      "label": "Idioma",
+      "description": "Idioma da interface do shell."
+    },
+    "about": {
+      "name": "Yoru",
+      "description": "Um shell de desktop em Quickshell para o Hyprland.",
+      "github": "Abrir no GitHub"
+    }
+  },
+  "workspaces": {
+    "group": {
+      "count": "Áreas de trabalho"
+    },
+    "defaultCount": {
+      "label": "Sempre visíveis",
+      "description": "Áreas de trabalho sempre visíveis na barra. Não pode passar do máximo."
+    },
+    "maxCount": {
+      "label": "Máximo",
+      "description": "Maior número de áreas de trabalho que a barra mostra. Não pode ser menor que o número sempre visível."
+    },
+    "note": {
+      "limit": "Para definir um máximo menor, reduza antes o número sempre visível."
+    }
+  },
+  "wallpapers": {
+    "disabled": "Ative o seletor de papel de parede para alterar isto.",
+    "islandOnly": "Disponível apenas quando a barra está no modo Island.",
+    "group": {
+      "library": "Biblioteca",
+      "picker": "Seletor"
+    },
+    "enabled": {
+      "label": "Seletor de papel de parede",
+      "description": "Adiciona um seletor, aberto por atalho, para navegar e aplicar papéis de parede."
+    },
+    "directory": {
+      "label": "Pasta de papéis de parede",
+      "description": "Pasta onde imagens e vídeos são procurados.",
+      "placeholder": "~/Imagens/Papéis de parede"
+    },
+    "cacheDir": {
+      "label": "Cache de miniaturas",
+      "description": "Onde as prévias geradas ficam guardadas.",
+      "placeholder": "~/.cache/yoru/wallpaper-thumbnails"
+    },
+    "roundedCards": {
+      "label": "Cartões arredondados",
+      "description": "Cartões quadrados usam menos memória em máquinas modestas."
+    },
+    "size": {
+      "label": "Tamanho do seletor",
+      "description": "Dimensões da sobreposição e dos cartões"
+    },
+    "sizePage": {
+      "overlay": "Sobreposição",
+      "cards": "Cartões",
+      "width": "Largura",
+      "height": "Altura",
+      "radius": "Raio",
+      "cardsDescription": "Tamanho de cada cartão de papel de parede."
+    }
+  },
+  "dictation": {
+    "disabled": "Ative o ditado por voz para alterar isto.",
+    "islandOnly": "Disponível apenas quando a barra está no modo Island.",
+    "group": {
+      "options": "Opções"
+    },
+    "enabled": {
+      "label": "Ditado por voz",
+      "description": "Requer o daemon yoru-speech em execução para transcrever sua voz."
+    },
+    "socketPath": {
+      "label": "Socket do daemon",
+      "description": "Socket usado para falar com o yoru-speech. Deixe em branco para usar o padrão.",
+      "placeholder": "$XDG_RUNTIME_DIR/yoru-speech.sock"
+    }
+  },
+  "player": {
+    "variant": {
+      "title": "Layout",
+      "description": "Quanto do player aparece na barra.",
+      "full": "Completo",
+      "minimal": "Mínimo",
+      "compact": "Compacto"
+    },
+    "group": {
+      "behavior": "Comportamento"
+    },
+    "visualizer": {
+      "label": "Visualizador de áudio",
+      "description": "Forma de onda do CAVA, exibida enquanto a música toca.",
+      "overridden": "Desativado pelo perfil de desempenho atual.",
+      "overriddenOn": "Ativado à força por um ajuste de desempenho."
+    },
+    "performance": {
+      "label": "Desempenho",
+      "description": "O perfil ou um ajuste sobrepõe esta opção."
+    },
+    "where": {
+      "label": "Onde aparece",
+      "description": "A zona da barra superior ou o Dock que abriga o player.",
+      "left": "Barra superior, esquerda",
+      "center": "Barra superior, centro",
+      "right": "Barra superior, direita",
+      "dock": "Dock",
+      "none": "Não exibido"
+    },
+    "nowPlaying": {
+      "source": "Spotify",
+      "sourceWeb": "Spotify (web)",
+      "playing": "Tocando",
+      "paused": "Pausado",
+      "nothing": "Nada tocando",
+      "hint": "Abra o Spotify para ver a faixa atual aqui.",
+      "open": "Abrir o Spotify",
+      "unknownTrack": "Faixa desconhecida"
+    }
+  },
+  "performance": {
+    "profile": {
+      "title": "Perfil",
+      "description": "Um perfil define várias opções de uma vez. Qualquer ajuste abaixo vale por cima dele.",
+      "full": "Completo",
+      "balanced": "Equilibrado",
+      "lite": "Leve"
+    },
+    "group": {
+      "tweaks": "Ajustes",
+      "displays": "Telas"
+    },
+    "tag": {
+      "fromProfile": "do perfil",
+      "custom": "personalizado"
+    },
+    "dockPreview": {
+      "label": "Prévia do Dock",
+      "description": "Como as prévias de janelas aparecem no Dock.",
+      "live": "Ao vivo",
+      "static": "Estática",
+      "off": "Desativada"
+    },
+    "dockPreviewMaxWindows": {
+      "label": "Janelas na prévia do Dock",
+      "description": "Máximo de janelas exibidas por app."
+    },
+    "visualizer": {
+      "label": "Visualizador de áudio",
+      "description": "Forma de onda do CAVA no player."
+    },
+    "animatedPreview": {
+      "label": "Prévias animadas de papel de parede",
+      "description": "Reproduz papéis de parede em vídeo e GIF dentro do seletor."
+    },
+    "thumbWorkers": {
+      "label": "Processos de miniaturas",
+      "description": "Tarefas em paralelo que geram as miniaturas dos papéis de parede."
+    },
+    "maxSourcePixels": {
+      "label": "Maior imagem de origem",
+      "description": "Papéis de parede maiores são ignorados ao gerar miniaturas.",
+      "unit": "MP"
+    },
+    "memoryPoll": {
+      "label": "Leitura de memória",
+      "description": "Com que frequência a barra superior lê o uso de memória."
+    },
+    "screens": {
+      "label": "Telas do Dock",
+      "description": "Quais telas exibem o Dock.",
+      "all": "Todas as telas",
+      "primary": "Somente a principal"
+    }
+  },
+  "displays": {
+    "none": "Nenhuma tela detectada.",
+    "notConnected": "Desconectada",
+    "note": {
+      "hyprland": "As alterações são aplicadas ao Hyprland na hora e você tem 15 segundos para confirmá-las. Arraste as telas no diagrama para organizá-las."
+    },
+    "tag": {
+      "primary": "Principal",
+      "dock": "Dock",
+      "island": "Island"
+    },
+    "group": {
+      "dock": "Dock",
+      "island": "Dynamic Island",
+      "display": "Tela",
+      "arrangement": "Disposição",
+      "saving": "Salvamento"
+    },
+    "dock": {
+      "label": "Mostrar o Dock em",
+      "description": "Escolha quais telas recebem um Dock.",
+      "all": "Todas as telas",
+      "primary": "Somente a principal",
+      "choose": "Escolher…"
+    },
+    "island": {
+      "description": "Em qual tela a Island aparece. A primeira tela é a principal."
+    },
+    "unavailable": "Não foi possível ler as telas do Hyprland.",
+    "resolution": {
+      "label": "Resolução",
+      "description": "Tamanho da imagem enviada a esta tela."
+    },
+    "refresh": {
+      "label": "Taxa de atualização",
+      "description": "Quantas vezes por segundo a tela é redesenhada.",
+      "hz": "{n} Hz"
+    },
+    "scale": {
+      "label": "Escala",
+      "description": "Parece {size}",
+      "custom": {
+        "label": "Escala personalizada",
+        "description": "Qualquer valor que divida a resolução em pixels inteiros, como 1.25.",
+        "placeholder": "1.25"
+      }
+    },
+    "rotation": {
+      "label": "Rotação",
+      "description": "Gire ou espelhe a imagem.",
+      "normal": "Normal",
+      "r90": "90°",
+      "r180": "180°",
+      "r270": "270°",
+      "flipped": "Invertida",
+      "flipped90": "Invertida, 90°",
+      "flipped180": "Invertida, 180°",
+      "flipped270": "Invertida, 270°"
+    },
+    "vrr": {
+      "label": "Taxa de atualização variável",
+      "description": "Ajusta a taxa de atualização ao que está na tela. Exige uma tela compatível.",
+      "off": "Desligada",
+      "on": "Ligada",
+      "fullscreen": "Só em tela cheia"
+    },
+    "mirror": {
+      "label": "Espelhar",
+      "description": "Mostra nesta tela a imagem de outra tela.",
+      "none": "Desligado",
+      "disabled": "Conecte uma segunda tela para espelhar."
+    },
+    "arrange": {
+      "hint": "Arraste as telas no diagrama para posicioná-las lado a lado. Com uma tela selecionada, as setas a movem 10 px."
+    },
+    "pending": {
+      "message": "Há alterações de tela não aplicadas.",
+      "apply": "Aplicar",
+      "revert": "Reverter"
+    },
+    "keep": {
+      "title": "Manter estas configurações de tela?",
+      "message": "Revertendo em {n} s.",
+      "confirm": "Manter alterações",
+      "revert": "Reverter"
+    },
+    "error": {
+      "scale": "Uma escala de {scale} não divide {res} em pixels inteiros em {name}. Tente {suggest}.",
+      "overlap": "As telas não podem se sobrepor. Mova {name} para não cobrir outra tela.",
+      "apply": "O Hyprland recusou a alteração: {message}",
+      "save": "Não foi possível salvar as configurações de tela."
+    },
+    "saved": "Configurações de tela salvas",
+    "reverted": "Configurações de tela revertidas",
+    "source": {
+      "ok": {
+        "title": "Salvo entre reinicializações",
+        "description": "Guardado em {path}, que o Hyprland carrega."
+      },
+      "missing": {
+        "title": "As alterações de tela não sobrevivem a uma reinicialização",
+        "description": "O Hyprland ainda não carrega o arquivo de telas do Yoru ({path})."
+      },
+      "noconf": {
+        "title": "hyprland.conf não encontrado",
+        "description": "Procurado em {path}. As alterações de tela não sobrevivem a uma reinicialização."
+      },
+      "add": "Adicionar ao hyprland.conf",
+      "sheet": {
+        "title": "Adicionar o arquivo de telas do Yoru ao hyprland.conf?",
+        "message": "Isto acrescenta a linha abaixo no fim do hyprland.conf, para que ela sobreponha regras genéricas como monitor=,preferred,auto,auto. Antes, é salvo um backup como hyprland.conf.bak-yoru.",
+        "confirm": "Adicionar linha"
+      },
+      "added": "Adicionado ao hyprland.conf",
+      "failed": "Não foi possível editar o hyprland.conf"
+    },
+    "nightLight": {
+      "group": "Luz noturna",
+      "enabled": {
+        "label": "Luz noturna",
+        "description": "Deixa as cores da tela mais quentes para reduzir a luz azul. O Yoru executa o próprio gammastep e encerra qualquer outro gammastep em execução (inclusive o iniciado pelo Hyprland), para que só um programa controle a cor da tela."
+      },
+      "status": {
+        "label": "Estado",
+        "on": "Ativa em {n} K",
+        "waiting": "Aguardando o horário ({from})",
+        "needsLocation": "Informe a latitude e a longitude abaixo",
+        "badSchedule": "Corrija os horários abaixo",
+        "error": "O gammastep parou ({error})",
+        "missing": "O gammastep não está instalado",
+        "starting": "Iniciando"
+      },
+      "temperature": {
+        "label": "Temperatura",
+        "description": "Quanto menor, mais quente. 6500 K é a cor normal da tela."
+      },
+      "mode": {
+        "label": "Quando",
+        "description": "Mantenha sempre ligada, entre dois horários ou do pôr ao nascer do sol no seu local.",
+        "always": "Sempre",
+        "schedule": "Horário",
+        "sun": "Pôr ao nascer do sol"
+      },
+      "from": {
+        "label": "Ligar às",
+        "description": "Hora do dia, formato 24 horas (HH:MM)."
+      },
+      "to": {
+        "label": "Desligar às",
+        "description": "Hora do dia, formato 24 horas. Pode ser menor que o início, para um horário que passa da meia-noite."
+      },
+      "time": {
+        "placeholder": "HH:MM",
+        "invalid": "Use o formato 24 horas HH:MM, por exemplo 20:00."
+      },
+      "latitude": {
+        "label": "Latitude",
+        "description": "Graus, de -90 a 90. Necessária para saber quando o sol se põe.",
+        "placeholder": "-23.55",
+        "invalid": "Digite um número de -90 a 90."
+      },
+      "longitude": {
+        "label": "Longitude",
+        "description": "Graus, de -180 a 180.",
+        "placeholder": "-46.63",
+        "invalid": "Digite um número de -180 a 180."
+      },
+      "conflict": "A sua configuração do Hyprland ainda inicia o gammastep no login: {file}:{line}  {text}. Ele vai brigar com a luz noturna do Yoru a cada login. Remova essa linha (o Yoru não edita o arquivo)."
+    },
+    "brightness": {
+      "label": "Brilho",
+      "description": "Muda o brilho real do monitor ({kind}).",
+      "detecting": "Detectando os controles de brilho do monitor",
+      "kind": {
+        "ddc": "DDC/CI",
+        "backlight": "backlight"
+      },
+      "setup": {
+        "group": "Configuração do brilho",
+        "title": "O controle de brilho não está configurado",
+        "missing": "O brilho do monitor usa DDC/CI pelo ddcutil, que não está instalado. Execute os três passos e depois saia da sessão e entre de novo.",
+        "noi2c": "O ddcutil está instalado, mas não encontrou monitor que possa controlar. Confira se o módulo i2c-dev está carregado e se você está no grupo i2c (saia e entre de novo depois de se adicionar) e verifique novamente.",
+        "check": "Verificar novamente",
+        "step1": "1. Instale o ddcutil",
+        "step2": "2. Carregue o módulo i2c-dev agora e a cada boot",
+        "step3": "3. Permita que seu usuário o use e depois saia da sessão e entre de novo"
+      }
+    }
+  },
+  "topbar": {
+    "note": {
+      "islandMode": "A Dynamic Island está ativa, então estas zonas não são usadas. Elas valem quando a barra superior está no modo Barra."
+    },
+    "zone": {
+      "left": "Esquerda",
+      "center": "Centro",
+      "right": "Direita",
+      "empty": "Nenhum widget"
+    },
+    "moveTo": {
+      "left": "Mover para a esquerda",
+      "center": "Mover para o centro",
+      "right": "Mover para a direita"
+    },
+    "addWidget": "Adicionar widget",
+    "widget": {
+      "workspaces": "Áreas de trabalho",
+      "clock": "Relógio",
+      "player": "Player",
+      "memory": "Memória",
+      "network": "Rede",
+      "volume": "Volume",
+      "battery": "Bateria",
+      "bluetooth": "Bluetooth"
+    },
+    "group": {
+      "memory": "Widget de memória"
+    },
+    "memoryPoll": {
+      "label": "Intervalo de atualização",
+      "description": "Com que frequência o widget de memória lê o uso de memória.",
+      "overridden": "O perfil de desempenho define o intervalo de atualização com o valor mostrado."
+    },
+    "performance": {
+      "label": "Perfil de desempenho",
+      "description": "O perfil ativo sobrepõe o intervalo de atualização."
+    },
+    "size": {
+      "label": "Tamanho",
+      "description": "Raio dos cantos e pontos das áreas de trabalho."
+    },
+    "sizePage": {
+      "shape": "Cartões",
+      "cardRadius": "Raio dos cantos",
+      "cardRadiusDescription": "Arredondamento das pílulas atrás de cada widget.",
+      "workspaces": "Pontos das áreas de trabalho",
+      "focusedSize": "Ponto em foco",
+      "focusedSizeDescription": "Tamanho do ponto da área de trabalho atual.",
+      "idleSize": "Ponto inativo",
+      "idleSizeDescription": "Tamanho dos pontos das outras áreas de trabalho."
+    }
+  },
+  "dock": {
+    "autoHide": {
+      "title": "Ocultar automaticamente",
+      "description": "O Dock se oculta e volta quando o cursor toca a borda inferior.",
+      "keywords": "ocultar esconder sumir revelar mostrar automático"
+    },
+    "pinned": {
+      "title": "Apps fixados",
+      "empty": "Nenhum app fixado. Apps fixados permanecem no Dock mesmo fechados.",
+      "add": "Adicionar app"
+    },
+    "sheet": {
+      "title": "Adicionar app",
+      "search": "Buscar apps",
+      "empty": "Nenhum app encontrado",
+      "hint": "Enter para adicionar, Esc para fechar"
+    },
+    "preview": {
+      "title": "Prévias de janelas",
+      "mode": {
+        "label": "Ao passar o cursor",
+        "description": "O que o Dock mostra ao passar o cursor sobre um app com janelas abertas.",
+        "overridden": "O perfil de desempenho define isto com o valor mostrado."
+      },
+      "live": "Ao vivo",
+      "static": "Estática",
+      "off": "Desativada",
+      "max": {
+        "label": "Máximo de janelas",
+        "description": "Janelas listadas por app na prévia.",
+        "overridden": "O perfil de desempenho define isto com o valor mostrado."
+      }
+    },
+    "performance": {
+      "label": "Perfil de desempenho",
+      "description": "O perfil ativo sobrepõe os ajustes de prévia."
+    },
+    "size": {
+      "label": "Tamanho",
+      "description": "Ícones, painel, margens e margem interna."
+    },
+    "sizePage": {
+      "icons": "Ícones",
+      "iconSize": "Tamanho do ícone",
+      "iconSpacing": "Espaçamento",
+      "hoverPadding": "Margem ao passar o cursor",
+      "hoverDescription": "Espaço ao redor de um ícone quando o cursor está sobre ele.",
+      "hoverRadius": "Raio ao passar o cursor",
+      "panel": "Painel",
+      "panelHeight": "Altura",
+      "bottomMargin": "Margem inferior",
+      "bottomMarginDescription": "Distância entre o Dock e a borda da tela.",
+      "radius": "Raio dos cantos",
+      "previewRadius": "Raio da prévia",
+      "padding": "Margem interna",
+      "paddingTop": "Superior",
+      "paddingBottom": "Inferior",
+      "paddingLeft": "Esquerda",
+      "paddingRight": "Direita"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Tema",
+      "description": "Um visual salvo: cores, fontes, raios dos cantos e um wallpaper opcional. As mudanças que você faz ficam salvas nos seus próprios temas.",
+      "modified": "Modificado",
+      "new": "Novo tema",
+      "saveAs": {
+        "label": "Salvar como novo tema",
+        "description": "Você alterou um tema embutido. Guarde as mudanças como um tema seu.",
+        "action": "Salvar como..."
+      }
+    },
+    "group": {
+      "colors": "Cores",
+      "text": "Texto"
+    },
+    "accent": {
+      "label": "Cor de destaque",
+      "mono": "Monocromático",
+      "blue": "Azul",
+      "purple": "Roxo",
+      "pink": "Rosa",
+      "red": "Vermelho",
+      "orange": "Laranja",
+      "yellow": "Amarelo",
+      "green": "Verde",
+      "custom": "Cor personalizada"
+    },
+    "glass": {
+      "label": "Opacidade das superfícies",
+      "description": "Quão sólidas são a barra, o Dock, a Island e as janelas. Valores menores deixam ver mais do papel de parede."
+    },
+    "font": {
+      "ui": {
+        "label": "Fonte da interface",
+        "description": "Usada em rótulos e textos."
+      },
+      "mono": {
+        "label": "Fonte de dados",
+        "description": "Usada em números, caminhos e ícones. Escolha uma Nerd Font para manter os ícones."
+      },
+      "search": "Buscar fontes"
+    },
+    "textSize": {
+      "label": "Tamanho do texto",
+      "description": "Dimensiona todo o texto da interface.",
+      "custom": "Os tamanhos foram personalizados individualmente.",
+      "small": "Pequeno",
+      "normal": "Padrão",
+      "large": "Grande"
+    },
+    "customize": {
+      "title": "Personalizar",
+      "description": "Todas as cores, tamanhos de texto e raios dos cantos.",
+      "group": {
+        "surfaces": "Superfícies",
+        "text": "Cores do texto",
+        "interaction": "Destaque e interação",
+        "previews": "Prévias",
+        "fontSizes": "Tamanhos de texto",
+        "sizes": "Raios dos cantos e tamanhos"
+      },
+      "sizes": {
+        "topbar": "Raio dos cartões e pontos das áreas de trabalho.",
+        "island": "Forma, raio e margem interna.",
+        "dock": "Painel, ícones e raio.",
+        "wallpapers": "Tamanho do seletor e raio dos cartões.",
+        "settings": "O layout desta janela."
+      }
+    },
+    "token": {
+      "shellSurface": "Superfície da barra e do Dock",
+      "shellSurfaceElevated": "Superfície da Island e dos pop-ups",
+      "windowSurface": "Fundo da janela",
+      "sidebarSurface": "Barra lateral",
+      "cardSurface": "Cartão",
+      "popoverSurface": "Menus e avisos",
+      "cardPlaceholder": "Espaço reservado do cartão",
+      "scrim": "Sombra e escurecimento",
+      "textPrimary": "Texto principal",
+      "textSecondary": "Texto secundário",
+      "textMuted": "Texto atenuado",
+      "textDisabled": "Texto desativado",
+      "textOnLight": "Texto sobre fundo claro",
+      "stateDanger": "Perigo",
+      "accent": "Destaque",
+      "accentInk": "Texto sobre o destaque",
+      "selection": "Seleção",
+      "hoverSoft": "Cursor sobre (suave)",
+      "hoverStrong": "Cursor sobre (forte)",
+      "border": "Borda",
+      "inputBorder": "Borda do campo",
+      "focusRing": "Anel de foco",
+      "modified": "Marcador de alteração",
+      "indicatorActive": "Indicador ativo",
+      "indicatorInactive": "Indicador inativo",
+      "previewTop": "Papel de parede da prévia (topo)",
+      "previewBottom": "Papel de parede da prévia (base)",
+      "notch": "Island da prévia"
+    },
+    "fontSize": {
+      "xs": "Extrapequeno",
+      "sm": "Pequeno",
+      "md": "Médio",
+      "base": "Base"
+    },
+    "themes": {
+      "title": "Gerenciar temas",
+      "description": "Crie, renomeie, duplique e apague temas, e defina o wallpaper de cada um."
+    }
+  },
+  "motion": {
+    "group": {
+      "global": "Animações"
+    },
+    "speed": {
+      "label": "Velocidade",
+      "description": "Quanto maior, mais rápido. Vale para todas as animações do shell."
+    },
+    "reduce": {
+      "label": "Reduzir movimento",
+      "description": "Torna todas as animações instantâneas. Atrasos como o de ocultar automaticamente não mudam."
+    },
+    "timing": {
+      "title": "Tempo",
+      "description": "Durações base e curvas de suavização.",
+      "durations": "Durações",
+      "curves": "Curvas de suavização"
+    },
+    "duration": {
+      "instant": {
+        "label": "Duração instantânea",
+        "description": "O retorno mais rápido, como em cliques."
+      },
+      "fast": {
+        "label": "Duração rápida",
+        "description": "Cursor sobre elementos, esmaecimentos e pequenas transições."
+      },
+      "normal": {
+        "label": "Duração normal",
+        "description": "A maior parte dos movimentos e redimensionamentos."
+      },
+      "medium": {
+        "label": "Duração média",
+        "description": "Transições maiores. Também é o atraso para ocultar automaticamente."
+      },
+      "slow": {
+        "label": "Duração lenta",
+        "description": "Transições longas e deliberadas. Também define quanto tempo os avisos permanecem."
+      },
+      "playerProgress": {
+        "label": "Progresso do player",
+        "description": "Quão suavemente a barra de progresso avança."
+      },
+      "marqueePause": {
+        "label": "Pausa do letreiro",
+        "description": "Quanto tempo os títulos rolantes esperam em cada extremidade. Não é afetado pela velocidade."
+      }
+    },
+    "curve": {
+      "linear": "Linear",
+      "inQuad": "Entrada (quad.)",
+      "outQuad": "Saída (quad.)",
+      "inOutQuad": "Entrada e saída (quad.)",
+      "inCubic": "Entrada (cúbica)",
+      "outCubic": "Saída (cúbica)",
+      "inOutCubic": "Entrada e saída (cúb.)",
+      "inOutSine": "Entrada e saída (seno)",
+      "outBack": "Saída (com excesso)"
+    },
+    "curveSlot": {
+      "linear": {
+        "label": "Movimento constante",
+        "description": "Barras de progresso e movimento contínuo."
+      },
+      "inOutQuad": {
+        "label": "Suave",
+        "description": "Movimento que começa e termina devagar."
+      },
+      "inCubic": {
+        "label": "Saída",
+        "description": "Elementos saindo da tela."
+      },
+      "outCubic": {
+        "label": "Entrada",
+        "description": "Elementos chegando e a maioria dos esmaecimentos."
+      }
+    }
+  },
+  "search": {
+    "shortcut": "Ctrl K",
+    "empty": "Nenhum resultado",
+    "results_one": "{count} resultado",
+    "results_other": "{count} resultados",
+    "hint": {
+      "navigate": "navegar",
+      "open": "abrir",
+      "clear": "limpar"
+    },
+    "key": {
+      "esc": "Esc"
+    },
+    "keywords": {
+      "profile": "conta avatar foto imagem nome usuário",
+      "general": "idioma língua região atalho tecla sobre",
+      "appearance": "tema temas wallpaper papel de parede cores fontes destaque escuro claro aparência",
+      "motion": "animação velocidade reduzir movimento transições",
+      "topbar": "barra painel widgets relógio bandeja",
+      "island": "entalhe notch pílula eventos",
+      "dock": "barra de tarefas lançador apps fixados",
+      "workspaces": "áreas de trabalho mesas desktops virtuais",
+      "displays": "monitores telas saídas",
+      "player": "música spotify mídia visualizador cava",
+      "wallpapers": "papel de parede plano de fundo imagens seletor",
+      "dictation": "voz fala microfone transcrever ditar",
+      "performance": "velocidade memória ram cpu leve bateria",
+      "advanced": "arquivo importar exportar backup cópia restaurar cache json",
+      "sound": "volume áudio som alto-falantes fones microfone mudo saída entrada dispositivos",
+      "bluetooth": "bluetooth fones headphones parear emparelhar emparelhamento dispositivos sem fio caixa de som conectar",
+      "network": "wifi wi-fi rede internet cabo ethernet lan ip endereço senha roteador conexão online sem fio",
+      "shortcuts": "atalho atalhos tecla teclas teclado hotkey keybind combinação"
+    }
+  },
+  "advanced": {
+    "group": {
+      "file": "Arquivo de ajustes",
+      "reset": "Restaurar",
+      "cache": "Cache de imagens"
+    },
+    "file": {
+      "label": "Arquivo de ajustes",
+      "description": "Tudo o que você altera aqui é salvo neste arquivo.",
+      "open": "Abrir",
+      "showInFolder": "Mostrar na pasta"
+    },
+    "reload": {
+      "label": "Recarregar do disco",
+      "description": "Lê o arquivo de novo depois de editá-lo manualmente.",
+      "button": "Recarregar",
+      "done": "Ajustes recarregados"
+    },
+    "export": {
+      "label": "Exportar",
+      "description": "Salva uma cópia do arquivo de ajustes.",
+      "button": "Exportar…",
+      "dialogTitle": "Exportar ajustes",
+      "fileName": "yoru-settings.json",
+      "done": "Ajustes exportados",
+      "failed": "Não foi possível exportar os ajustes"
+    },
+    "import": {
+      "label": "Importar",
+      "description": "Aplica os valores de outro arquivo de ajustes.",
+      "button": "Importar…",
+      "dialogTitle": "Importar ajustes",
+      "filter": "Arquivos JSON",
+      "invalid": "Este não é um arquivo de ajustes válido.",
+      "unreadable": "Não foi possível ler esse arquivo.",
+      "sheet": {
+        "title": "Importar ajustes",
+        "willChange_one": "{count} valor será alterado.",
+        "willChange_other": "{count} valores serão alterados.",
+        "nothing": "Nada para alterar. Este arquivo é igual aos seus ajustes atuais.",
+        "skipped_one": "{count} valor tem o tipo errado e será ignorado.",
+        "skipped_other": "{count} valores têm o tipo errado e serão ignorados.",
+        "unknown_one": "{count} ajuste desconhecido será ignorado.",
+        "unknown_other": "{count} ajustes desconhecidos serão ignorados.",
+        "confirm": "Importar"
+      },
+      "done_one": "{count} valor importado",
+      "done_other": "{count} valores importados"
+    },
+    "restore": {
+      "label": "Restaurar todos os padrões",
+      "description": "Volta todos os ajustes de todas as páginas ao padrão.",
+      "button": "Restaurar tudo…",
+      "sheet": {
+        "title": "Restaurar todos os padrões?",
+        "message": "Todos os ajustes voltam ao valor padrão, incluindo seu nome e sua foto. Você pode desfazer logo em seguida.",
+        "confirm": "Restaurar tudo"
+      }
+    },
+    "cache": {
+      "label": "Tamanho do cache",
+      "description": "Fotos de perfil e capas de álbum baixadas. Elas são baixadas de novo quando necessário.",
+      "empty": "Vazio",
+      "kb": "{value} KB",
+      "mb": "{value} MB",
+      "clear": "Limpar cache",
+      "cleared": "Cache limpo"
+    }
+  },
+  "themes": {
+    "applied": "Tema \"{name}\" aplicado",
+    "created": "Tema \"{name}\" criado",
+    "duplicated": "\"{name}\" duplicado",
+    "deleted": "Tema \"{name}\" apagado",
+    "copyName": "{name} (cópia)",
+    "noWallpaper": "Sem wallpaper",
+    "apply": "Aplicar",
+    "name": {
+      "placeholder": "Nome do tema"
+    },
+    "tag": {
+      "builtin": "Embutido",
+      "active": "Ativo"
+    },
+    "group": {
+      "all": "Temas",
+      "wallpaper": "Wallpaper do tema ativo"
+    },
+    "fromCurrent": {
+      "label": "Novo tema a partir do visual atual",
+      "description": "Salva suas cores, fontes e raios dos cantos atuais como um novo tema e o torna ativo.",
+      "action": "Novo tema"
+    },
+    "new": {
+      "title": "Novo tema",
+      "message": "Ele começa com o visual que você tem agora. As mudanças que fizer depois são salvas nele.",
+      "confirm": "Criar"
+    },
+    "rename": {
+      "title": "Renomear tema",
+      "confirm": "Renomear"
+    },
+    "delete": {
+      "title": "Apagar \"{name}\"?",
+      "message": "O arquivo do tema é removido. Seu visual atual continua como está.",
+      "messageActive": "O arquivo do tema é removido e o Yoru é aplicado no lugar.",
+      "confirm": "Apagar"
+    },
+    "menu": {
+      "duplicate": "Duplicar",
+      "rename": "Renomear",
+      "show": "Mostrar pasta de temas",
+      "delete": "Apagar"
+    },
+    "wallpaper": {
+      "label": "Wallpaper",
+      "description": "Aplicado quando \"{name}\" é aplicado. Deixe vazio para manter o wallpaper atual.",
+      "placeholder": "Sem wallpaper",
+      "current": "Wallpaper atual",
+      "remove": "Remover"
+    }
+  },
+  "sound": {
+    "output": {
+      "title": "Saída",
+      "device": "Dispositivo de saída",
+      "volume": "Volume de saída",
+      "mute": "Silenciar saída"
+    },
+    "input": {
+      "title": "Entrada",
+      "device": "Dispositivo de entrada",
+      "volume": "Volume de entrada",
+      "mute": "Silenciar entrada"
+    },
+    "apps": {
+      "title": "Aplicativos",
+      "empty": "Nenhum aplicativo está tocando som"
+    }
+  },
+  "colorPicker": {
+    "pickFromScreen": "Escolher da tela",
+    "picking": "Clique em um pixel para escolher"
+  },
+  "bluetooth": {
+    "power": {
+      "title": "Bluetooth",
+      "on": "Ligado",
+      "off": "Desligado",
+      "discoverable": "Visível como “{name}”",
+      "enabling": "Ligando…",
+      "disabling": "Desligando…"
+    },
+    "mine": {
+      "title": "Meus dispositivos",
+      "empty": "Nenhum dispositivo emparelhado ainda. Emparelhe um da lista abaixo."
+    },
+    "nearby": {
+      "title": "Dispositivos próximos",
+      "searching": "Procurando dispositivos…",
+      "empty": "Nenhum dispositivo novo encontrado. Coloque o dispositivo em modo de emparelhamento.",
+      "off": "Ligue o Bluetooth para encontrar dispositivos próximos."
+    },
+    "status": {
+      "connected": "Conectado",
+      "notConnected": "Não conectado",
+      "connecting": "Conectando…",
+      "disconnecting": "Desconectando…",
+      "pairing": "Emparelhando…",
+      "battery": "{percent}% de bateria"
+    },
+    "action": {
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "pair": "Emparelhar",
+      "cancel": "Cancelar",
+      "forget": "Esquecer este dispositivo",
+      "trust": "Confiar neste dispositivo",
+      "untrust": "Deixar de confiar neste dispositivo",
+      "more": "Mais opções"
+    },
+    "error": {
+      "connect": "Não foi possível conectar. Verifique se o dispositivo está ligado e por perto.",
+      "pair": "Não foi possível emparelhar. Coloque o dispositivo em modo de emparelhamento e tente de novo."
+    },
+    "unavailable": {
+      "title": "O serviço Bluetooth não está em execução",
+      "reason": "O serviço BlueZ não está instalado ou iniciado, então o Yoru não consegue falar com o Bluetooth.",
+      "hint": "Instale e inicie o serviço:",
+      "recheck": "Verificar de novo"
+    },
+    "noAdapter": {
+      "title": "Nenhum adaptador Bluetooth encontrado",
+      "reason": "O serviço Bluetooth está em execução, mas nenhum adaptador foi detectado.",
+      "hint": "Conecte um adaptador Bluetooth ou verifique se o hardware não está desativado no firmware ou por chave física."
+    },
+    "blocked": {
+      "title": "O Bluetooth está bloqueado",
+      "reason": "O adaptador está bloqueado pelo rfkill ou por uma chave física.",
+      "hint": "Desbloqueie com:"
+    }
+  },
+  "network": {
+    "loading": "Procurando dispositivos de rede…",
+    "wifi": {
+      "title": "Wi-Fi",
+      "power": {
+        "title": "Wi-Fi"
+      },
+      "off": "O Wi-Fi está desligado",
+      "hwOff": "O Wi-Fi está desligado por uma tecla física ou pelo rfkill.",
+      "connectedTo": "Conectado a {name}",
+      "notConnected": "Não conectado a uma rede",
+      "refresh": "Atualizar redes"
+    },
+    "networks": {
+      "title": "Redes",
+      "scanning": "Procurando redes…",
+      "empty": "Nenhuma rede encontrada. Aproxime-se do roteador e atualize."
+    },
+    "status": {
+      "connected": "Conectado",
+      "connecting": "Conectando…",
+      "saved": "Salva",
+      "disconnected": "Não conectado"
+    },
+    "security": {
+      "open": "Aberta"
+    },
+    "signal": "sinal de {percent}%",
+    "action": {
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "forget": "Esquecer esta rede",
+      "more": "Mais opções"
+    },
+    "other": {
+      "title": "Outra rede…",
+      "description": "Entre em uma rede oculta digitando o nome dela.",
+      "join": "Entrar…"
+    },
+    "sheet": {
+      "title": "Digite a senha de “{name}”",
+      "hiddenTitle": "Entrar em uma rede oculta",
+      "message": "A senha é entregue ao NetworkManager, que a guarda. O Yoru não a mantém.",
+      "hiddenMessage": "Digite o nome da rede e, se ela tiver senha, a senha.",
+      "ssid": "Nome da rede",
+      "password": "Senha"
+    },
+    "error": {
+      "wrongPassword": "Não foi possível conectar. Verifique a senha e tente de novo.",
+      "connect": "Não foi possível conectar a esta rede.",
+      "forget": "Não foi possível esquecer esta rede.",
+      "radio": "Não foi possível alterar o Wi-Fi.",
+      "disconnect": "Não foi possível desconectar."
+    },
+    "noAdapter": {
+      "title": "Nenhum adaptador Wi-Fi",
+      "reason": "Este computador não tem dispositivo Wi-Fi, então não há redes sem fio para mostrar.",
+      "hint": "A rede cabeada continua funcionando. Conecte um adaptador Wi-Fi e ele aparecerá aqui."
+    },
+    "wired": {
+      "title": "Cabeada",
+      "empty": "Nenhum adaptador de rede cabeada encontrado.",
+      "unplugged": "Cabo desconectado"
+    },
+    "unavailable": {
+      "title": "O NetworkManager não está em execução",
+      "reason": "O Yoru lê e altera as configurações de rede pelo NetworkManager.",
+      "hint": "Instale e inicie:",
+      "recheck": "Verificar de novo"
+    }
+  },
+  "shortcuts": {
+    "note": {
+      "grab": "Clique em um atalho e pressione as teclas desejadas. Esc cancela e Backspace remove o atalho. Combinações que o Hyprland já usa, como a que abre esta janela, nunca chegam até ela, então não podem ser gravadas aqui."
+    },
+    "group": {
+      "settings": "Janela de ajustes",
+      "island": "Dynamic Island",
+      "wallpaper": "Papel de parede",
+      "themes": "Temas",
+      "bluetooth": "Bluetooth",
+      "display": "Tela",
+      "saving": "Salvamento",
+      "other": "Outros atalhos do Hyprland"
+    },
+    "action": {
+      "settingsToggle": {
+        "label": "Abrir ou fechar ajustes",
+        "description": "Mostra esta janela, ou a esconde quando está aberta.",
+        "keywords": "ajustes configurações preferências janela alternar"
+      },
+      "settingsThemes": {
+        "label": "Abrir Temas",
+        "description": "Vai direto para a lista de temas.",
+        "keywords": "aparência tema"
+      },
+      "settingsDisplays": {
+        "label": "Abrir Telas",
+        "description": "Vai direto para os ajustes de tela.",
+        "keywords": "monitor resolução"
+      },
+      "settingsBluetooth": {
+        "label": "Abrir Bluetooth",
+        "description": "Vai direto para os ajustes de Bluetooth.",
+        "keywords": "dispositivos"
+      },
+      "islandToggle": {
+        "label": "Alternar Dynamic Island",
+        "description": "Expande a ilha, ou a recolhe quando está aberta.",
+        "keywords": "notch ilha"
+      },
+      "islandExpand": {
+        "label": "Expandir Dynamic Island",
+        "description": "Abre a ilha.",
+        "keywords": "notch ilha"
+      },
+      "islandCollapse": {
+        "label": "Recolher Dynamic Island",
+        "description": "Fecha a ilha.",
+        "keywords": "notch ilha"
+      },
+      "wallpaperToggle": {
+        "label": "Mostrar seletor de papel de parede",
+        "description": "Abre ou fecha o seletor de papel de parede.",
+        "keywords": "fundo plano de fundo"
+      },
+      "themeNext": {
+        "label": "Próximo tema",
+        "description": "Troca para o próximo tema da lista.",
+        "keywords": "aparência cores"
+      },
+      "bluetoothPower": {
+        "label": "Ligar ou desligar Bluetooth",
+        "description": "Liga ou desliga o adaptador Bluetooth.",
+        "keywords": "adaptador rádio"
+      },
+      "nightlightToggle": {
+        "label": "Alternar luz noturna",
+        "description": "Liga ou desliga o tom quente da tela.",
+        "keywords": "gammastep luz azul"
+      },
+      "brightnessUp": {
+        "label": "Aumentar brilho",
+        "description": "Aumenta o brilho em 5%.",
+        "keywords": "backlight"
+      },
+      "brightnessDown": {
+        "label": "Diminuir brilho",
+        "description": "Diminui o brilho em 5%.",
+        "keywords": "backlight"
+      }
+    },
+    "recorder": {
+      "notSet": "Sem atalho",
+      "press": "Pressione as teclas…"
+    },
+    "external": {
+      "tag": "Definido no hyprland.conf",
+      "hint": "Este atalho está definido no seu hyprland.conf. Altere-o por lá."
+    },
+    "conflict": {
+      "message": "{combo} também é usado por {names}. Os dois seriam executados.",
+      "useAnyway": "Usar mesmo assim"
+    },
+    "error": {
+      "apply": "Não foi possível aplicar o atalho no Hyprland: {message}",
+      "save": "Não foi possível salvar o arquivo de atalhos"
+    },
+    "source": {
+      "ok": {
+        "title": "Salvo entre reinicializações",
+        "description": "Mantido em {path}, que o Hyprland carrega."
+      },
+      "missing": {
+        "title": "Os atalhos não sobrevivem a uma reinicialização",
+        "description": "O Hyprland ainda não carrega o arquivo de atalhos do Yoru ({path})."
+      },
+      "noconf": {
+        "title": "hyprland.conf não encontrado",
+        "description": "Procurei em {path}. Os atalhos não sobrevivem a uma reinicialização."
+      },
+      "add": "Adicionar ao hyprland.conf",
+      "sheet": {
+        "title": "Adicionar o arquivo de atalhos do Yoru ao hyprland.conf?",
+        "message": "Isto acrescenta a linha abaixo no final do hyprland.conf. Antes, uma cópia é salva como hyprland.conf.bak-yoru-shortcuts. Se preferir, adicione a linha você mesmo.",
+        "confirm": "Adicionar linha"
+      },
+      "added": "Adicionado ao hyprland.conf",
+      "failed": "Não foi possível editar o hyprland.conf"
+    },
+    "other": {
+      "label": "Mostrar outros atalhos do Hyprland",
+      "description": "Somente leitura. Edite-os no hyprland.conf.",
+      "search": "Filtrar outros atalhos",
+      "filter": "Filtrar atalhos",
+      "empty": "Nenhum atalho encontrado"
+    },
+    "key": {
+      "super": "Super",
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "space": "Espaço",
+      "return": "Enter",
+      "tab": "Tab",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "insert": "Ins",
+      "home": "Home",
+      "end": "End",
+      "print": "Print",
+      "pageUp": "PgUp",
+      "pageDown": "PgDn"
+    }
+  }
+}
