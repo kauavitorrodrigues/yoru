@@ -11,6 +11,7 @@ QS_DIR="$CONFIG_HOME/quickshell/yoru"
 YORU_CONF_DIR="$CONFIG_HOME/yoru"
 YORU_SETTINGS_FILE="$YORU_CONF_DIR/settings.json"
 CAVA_CONF="$CONFIG_HOME/cava/configs/yoru.conf"
+CAVA_MIC_CONF="$CONFIG_HOME/cava/configs/mic.conf" # voice dictation waveform (modules/speech)
 PW_CONF_DIR="$CONFIG_HOME/pipewire/pipewire.conf.d"
 WP_CONF_DIR="$CONFIG_HOME/wireplumber/wireplumber.conf.d"
 
@@ -213,26 +214,35 @@ restart_audio() {
 }
 
 # ── cava config ───────────────────────────────────────────────────────────────
-setup_cava() {
-    step "Installing CAVA config"
-    local src="$YORU_DIR/.config/cava/cava.conf"
-    if [[ -f "$CAVA_CONF" ]] && cmp -s "$src" "$CAVA_CONF"; then
-        ok "CAVA config already up to date"
+# Copies one CAVA config when its content changed; an existing different file
+# is backed up once to <dst>.bak.
+install_cava_file() {
+    local src="$1" dst="$2" label="$3"
+    if [[ -f "$dst" ]] && cmp -s "$src" "$dst"; then
+        ok "$label already up to date"
         return
     fi
     CAVA_CHANGED=1
-    CHANGES+=("CAVA config")
+    CHANGES+=("$label")
     if [[ "$DRY_RUN" == 1 ]]; then
-        dry "would copy $src → $CAVA_CONF"
+        dry "would copy $src → $dst"
         return
     fi
-    mkdir -p "$(dirname "$CAVA_CONF")"
-    if [[ -f "$CAVA_CONF" && ! -e "$CAVA_CONF.bak" ]]; then
-        cp "$CAVA_CONF" "$CAVA_CONF.bak"
-        warn "Existing CAVA config differed — backed up to $CAVA_CONF.bak"
+    mkdir -p "$(dirname "$dst")"
+    if [[ -f "$dst" && ! -e "$dst.bak" ]]; then
+        cp "$dst" "$dst.bak"
+        warn "Existing $label differed — backed up to $dst.bak"
     fi
-    cp "$src" "$CAVA_CONF"
-    ok "CAVA config → $CAVA_CONF"
+    cp "$src" "$dst"
+    ok "$label → $dst"
+}
+
+setup_cava() {
+    step "Installing CAVA configs"
+    install_cava_file "$YORU_DIR/.config/cava/cava.conf" "$CAVA_CONF" "CAVA config"
+    # The dictation waveform reads this; @SOURCE@ is replaced with the default
+    # microphone at runtime (modules/speech/state/SpeechState.qml).
+    install_cava_file "$YORU_DIR/.config/cava/mic.conf" "$CAVA_MIC_CONF" "CAVA microphone config"
 }
 
 # ── symlink shell ─────────────────────────────────────────────────────────────
@@ -272,8 +282,10 @@ setup_settings() {
         mkdir -p "$YORU_CONF_DIR"
         cat > "$YORU_SETTINGS_FILE" <<'EOF'
 {
-    "dock": {
-        "pinnedApps": []
+    "layout": {
+        "dock": {
+            "pinnedApps": []
+        }
     }
 }
 EOF
