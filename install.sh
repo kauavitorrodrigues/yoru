@@ -5,13 +5,21 @@
 
 set -euo pipefail
 
-YORU_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-QS_DIR="$HOME/.config/quickshell/yoru"
-YORU_CONF_DIR="$HOME/.config/yoru"
+YORU_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+QS_DIR="$CONFIG_HOME/quickshell/yoru"
+YORU_CONF_DIR="$CONFIG_HOME/yoru"
 YORU_SETTINGS_FILE="$YORU_CONF_DIR/settings.json"
-CAVA_CONF="$HOME/.config/cava/configs/yoru.conf"
-PW_CONF_DIR="$HOME/.config/pipewire/pipewire.conf.d"
-WP_CONF_DIR="$HOME/.config/wireplumber/wireplumber.conf.d"
+CAVA_CONF="$CONFIG_HOME/cava/configs/yoru.conf"
+PW_CONF_DIR="$CONFIG_HOME/pipewire/pipewire.conf.d"
+WP_CONF_DIR="$CONFIG_HOME/wireplumber/wireplumber.conf.d"
+
+# State shared with update.sh (this file is safe to source: see main guard below).
+DRY_RUN="${DRY_RUN:-0}"   # 1 = report what would change, touch nothing
+AUDIO_CHANGED=0           # set to 1 when a PipeWire/WirePlumber config was (re)written
+CAVA_CHANGED=0
+CHANGES=()                # human-readable list of what was changed
+INSTALLED_PKGS=()         # packages installed during this run
 
 # ── colors ────────────────────────────────────────────────────────────────────
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -19,6 +27,26 @@ ok()   { echo -e "${GREEN}  ✔${NC}  $*"; }
 warn() { echo -e "${YELLOW}  !${NC}  $*"; }
 err()  { echo -e "${RED}  ✘${NC}  $*"; exit 1; }
 step() { echo -e "\n${GREEN}▶${NC}  $*"; }
+dry()  { echo -e "${YELLOW}  ~${NC}  [dry-run] $*"; }
+
+# write_if_changed DEST < content
+# Writes stdin to DEST only if it differs from what is on disk.
+# Returns 0 if DEST was (or, in dry-run, would be) written, 1 if already identical.
+write_if_changed() {
+    local dest="$1" tmp
+    tmp="$(mktemp)"
+    cat > "$tmp"
+    if [[ -f "$dest" ]] && cmp -s "$tmp" "$dest"; then
+        rm -f "$tmp"
+        return 1
+    fi
+    if [[ "$DRY_RUN" != 1 ]]; then
+        mkdir -p "$(dirname "$dest")"
+        cat "$tmp" > "$dest"
+    fi
+    rm -f "$tmp"
+    return 0
+}
 
 # ── arch check ────────────────────────────────────────────────────────────────
 check_arch() {
@@ -33,19 +61,24 @@ install_deps() {
 
     # yay is required for AUR packages
     if ! command -v yay &>/dev/null; then
-        warn "yay not found — installing yay from AUR"
-        local tmp
-        tmp=$(mktemp -d)
-        git clone https://aur.archlinux.org/yay.git "$tmp/yay"
-        (cd "$tmp/yay" && makepkg -si --noconfirm)
-        rm -rf "$tmp"
-        ok "yay installed"
+        if [[ "$DRY_RUN" == 1 ]]; then
+            dry "would install yay from AUR"
+        else
+            warn "yay not found — installing yay from AUR"
+            local tmp
+            tmp=$(mktemp -d)
+            git clone https://aur.archlinux.org/yay.git "$tmp/yay"
+            (cd "$tmp/yay" && makepkg -si --noconfirm)
+            rm -rf "$tmp"
+            ok "yay installed"
+            INSTALLED_PKGS+=(yay)
+        fi
     else
         ok "yay"
     fi
 
     # pacman packages
-    local pacman_pkgs=(pipewire wireplumber pipewire-pulse cava python python-pillow)
+    local pacman_pkgs=(pipewire wireplumber pipewire-pulse cava python python-pillow inter-font hyprpicker)
     local to_install=()
     for pkg in "${pacman_pkgs[@]}"; do
         if pacman -Q "$pkg" &>/dev/null; then
@@ -55,25 +88,32 @@ install_deps() {
         fi
     done
     if (( ${#to_install[@]} )); then
-        step "Installing via pacman: ${to_install[*]}"
-        sudo pacman -S --needed --noconfirm "${to_install[@]}"
+        if [[ "$DRY_RUN" == 1 ]]; then
+            dry "would run: sudo pacman -S --needed --noconfirm ${to_install[*]}"
+        else
+            step "Installing via pacman: ${to_install[*]}"
+            sudo pacman -S --needed --noconfirm "${to_install[@]}"
+            INSTALLED_PKGS+=("${to_install[@]}")
+        fi
     fi
 
     # quickshell from AUR
     if command -v quickshell &>/dev/null; then
         ok "quickshell"
+    elif [[ "$DRY_RUN" == 1 ]]; then
+        dry "would run: yay -S --needed --noconfirm quickshell-git"
     else
         step "Installing quickshell-git from AUR"
         yay -S --needed --noconfirm quickshell-git
         ok "quickshell"
+        INSTALLED_PKGS+=(quickshell-git)
     fi
 }
 
 # ── virtual spotify sink (pipewire) ───────────────────────────────────────────
 setup_sink() {
     step "Creating virtual Spotify sink"
-    mkdir -p "$PW_CONF_DIR"
-    cat > "$PW_CONF_DIR/yoru-spotify-sink.conf" <<'EOF'
+    if write_if_changed "$PW_CONF_DIR/yoru-spotify-sink.conf" <<'EOF'
 # Yoru — virtual sink for isolated Spotify audio capture + loopback to speakers
 context.objects = [
   { factory = adapter
@@ -105,14 +145,20 @@ context.modules = [
   }
 ]
 EOF
-    ok "PipeWire config written → $PW_CONF_DIR/yoru-spotify-sink.conf"
+    then
+        AUDIO_CHANGED=1
+        CHANGES+=("PipeWire sink config")
+        if [[ "$DRY_RUN" == 1 ]]; then dry "would write $PW_CONF_DIR/yoru-spotify-sink.conf"
+        else ok "PipeWire config written → $PW_CONF_DIR/yoru-spotify-sink.conf"; fi
+    else
+        ok "PipeWire config already up to date"
+    fi
 }
 
 # ── wireplumber rule: auto-route spotify → virtual sink ───────────────────────
 setup_routing() {
     step "Setting up Spotify auto-routing (WirePlumber)"
-    mkdir -p "$WP_CONF_DIR"
-    cat > "$WP_CONF_DIR/51-yoru-spotify-routing.conf" <<'EOF'
+    if write_if_changed "$WP_CONF_DIR/51-yoru-spotify-routing.conf" <<'EOF'
 # Yoru — route any Spotify stream to the virtual spotify_sink
 wireplumber.settings = {}
 
@@ -140,7 +186,14 @@ stream.rules = [
   }
 ]
 EOF
-    ok "WirePlumber routing rule written → $WP_CONF_DIR/51-yoru-spotify-routing.conf"
+    then
+        AUDIO_CHANGED=1
+        CHANGES+=("WirePlumber routing rule")
+        if [[ "$DRY_RUN" == 1 ]]; then dry "would write $WP_CONF_DIR/51-yoru-spotify-routing.conf"
+        else ok "WirePlumber routing rule written → $WP_CONF_DIR/51-yoru-spotify-routing.conf"; fi
+    else
+        ok "WirePlumber routing rule already up to date"
+    fi
 }
 
 # ── restart pipewire stack ────────────────────────────────────────────────────
@@ -162,14 +215,43 @@ restart_audio() {
 # ── cava config ───────────────────────────────────────────────────────────────
 setup_cava() {
     step "Installing CAVA config"
+    local src="$YORU_DIR/.config/cava/cava.conf"
+    if [[ -f "$CAVA_CONF" ]] && cmp -s "$src" "$CAVA_CONF"; then
+        ok "CAVA config already up to date"
+        return
+    fi
+    CAVA_CHANGED=1
+    CHANGES+=("CAVA config")
+    if [[ "$DRY_RUN" == 1 ]]; then
+        dry "would copy $src → $CAVA_CONF"
+        return
+    fi
     mkdir -p "$(dirname "$CAVA_CONF")"
-    cp "$YORU_DIR/.config/cava/cava.conf" "$CAVA_CONF"
+    if [[ -f "$CAVA_CONF" && ! -e "$CAVA_CONF.bak" ]]; then
+        cp "$CAVA_CONF" "$CAVA_CONF.bak"
+        warn "Existing CAVA config differed — backed up to $CAVA_CONF.bak"
+    fi
+    cp "$src" "$CAVA_CONF"
     ok "CAVA config → $CAVA_CONF"
 }
 
 # ── symlink shell ─────────────────────────────────────────────────────────────
 setup_shell() {
     step "Linking Yoru to Quickshell config dir"
+    if [[ -L "$QS_DIR" && "$(readlink -f "$QS_DIR")" == "$YORU_DIR" ]]; then
+        ok "Already linked $YORU_DIR → $QS_DIR"
+        return
+    fi
+    if [[ -L "$QS_DIR" ]]; then
+        warn "$QS_DIR points to $(readlink "$QS_DIR") — relinking to $YORU_DIR"
+    elif [[ -e "$QS_DIR" ]]; then
+        warn "$QS_DIR exists and is not a symlink — it will be replaced"
+    fi
+    CHANGES+=("shell symlink")
+    if [[ "$DRY_RUN" == 1 ]]; then
+        dry "would link $YORU_DIR → $QS_DIR"
+        return
+    fi
     mkdir -p "$(dirname "$QS_DIR")"
     if [[ -e "$QS_DIR" || -L "$QS_DIR" ]]; then
         rm -rf "$QS_DIR"
@@ -181,9 +263,13 @@ setup_shell() {
 # ── yoru settings ─────────────────────────────────────────────────────────────
 setup_settings() {
     step "Preparing Yoru settings storage"
-    mkdir -p "$YORU_CONF_DIR"
 
     if [[ ! -f "$YORU_SETTINGS_FILE" ]]; then
+        if [[ "$DRY_RUN" == 1 ]]; then
+            dry "would create $YORU_SETTINGS_FILE"
+            return
+        fi
+        mkdir -p "$YORU_CONF_DIR"
         cat > "$YORU_SETTINGS_FILE" <<'EOF'
 {
     "dock": {
@@ -191,31 +277,49 @@ setup_settings() {
     }
 }
 EOF
+        CHANGES+=("settings.json created")
         ok "Created settings file → $YORU_SETTINGS_FILE"
     else
         ok "Settings file already exists → $YORU_SETTINGS_FILE"
     fi
 }
 
+# ── hyprland hints (shared with update.sh) ───────────────────────────────────
+print_hypr_bind_hint() {
+    echo -e "    bind = \$mainMod, comma, exec, qs -p ~/.config/quickshell/yoru ipc call settings toggle\n"
+}
+print_hypr_rule_hint() {
+    echo -e "    windowrule {\n        name = float-yoru-settings\n        match:title = ^Yoru Settings\$\n        float = true\n        center = true\n    }\n"
+}
+
 # ── run ───────────────────────────────────────────────────────────────────────
-echo -e "\n${GREEN}Yoru installer${NC}"
-echo "────────────────────────────────────────"
+main() {
+    echo -e "\n${GREEN}Yoru installer${NC}"
+    echo "────────────────────────────────────────"
 
-check_arch
-install_deps
-setup_sink
-setup_routing
-restart_audio
-setup_cava
-setup_shell
-setup_settings
+    check_arch
+    install_deps
+    setup_sink
+    setup_routing
+    restart_audio
+    setup_cava
+    setup_shell
+    setup_settings
 
-echo -e "\n${GREEN}────────────────────────────────────────${NC}"
-echo -e "${GREEN}  Done!${NC}  Start Yoru with:\n"
-echo -e "    quickshell -p \"$QS_DIR\"\n"
-echo -e "  Or set it as your Hyprland shell in hyprland.conf:\n"
-echo -e "    exec-once = quickshell -p \"$QS_DIR\"\n"
-echo -e "  NOTE: Open Spotify, then check Sound settings (pavucontrol)"
-echo -e "  and make sure its output is set to 'Yoru Spotify Sink'."
-echo -e "  WirePlumber should do this automatically on next Spotify launch.\n"
-echo -e "  Dock pins are persisted in: $YORU_SETTINGS_FILE\n"
+    echo -e "\n${GREEN}────────────────────────────────────────${NC}"
+    echo -e "${GREEN}  Done!${NC}  Start Yoru with:\n"
+    echo -e "    quickshell -p \"$QS_DIR\"\n"
+    echo -e "  Or set it as your Hyprland shell in hyprland.conf:\n"
+    echo -e "    exec-once = quickshell -p \"$QS_DIR\"\n"
+    echo -e "  NOTE: Open Spotify, then check Sound settings (pavucontrol)"
+    echo -e "  and make sure its output is set to 'Yoru Spotify Sink'."
+    echo -e "  WirePlumber should do this automatically on next Spotify launch.\n"
+    echo -e "  Dock pins are persisted in: $YORU_SETTINGS_FILE\n"
+    echo -e "  Optional: open Yoru Settings with a shortcut. Add to hyprland.conf:\n"
+    print_hypr_bind_hint
+    print_hypr_rule_hint
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi
