@@ -1,0 +1,1340 @@
+{
+  "settings": {
+    "window": {
+      "title": "Yoru Settings"
+    }
+  },
+  "groups": {
+    "account": "Account",
+    "shell": "Shell",
+    "layout": "Layout",
+    "modules": "Modules",
+    "system": "System"
+  },
+  "nav": {
+    "profile": "Profile",
+    "general": "General",
+    "appearance": "Appearance",
+    "motion": "Motion",
+    "topbar": "Top bar",
+    "island": "Dynamic Island",
+    "dock": "Dock",
+    "workspaces": "Workspaces",
+    "displays": "Displays",
+    "player": "Player",
+    "wallpapers": "Wallpapers",
+    "dictation": "Voice dictation",
+    "performance": "Performance",
+    "advanced": "Advanced",
+    "sound": "Sound",
+    "bluetooth": "Bluetooth",
+    "network": "Network",
+    "shortcuts": "Keyboard shortcuts"
+  },
+  "common": {
+    "search": "Search",
+    "back": "Back",
+    "forward": "Forward",
+    "resetDefaults": "Restore defaults",
+    "resetSection": "Restore this section",
+    "restoreDefault": "Restore default",
+    "undo": "Undo",
+    "modified": "Changed from default",
+    "comingSoon": "This page arrives in a later phase.",
+    "restoredDefaults": "Restored defaults",
+    "add": "Add",
+    "default": "Default",
+    "custom": "Custom",
+    "unit": {
+      "px": "px",
+      "s": "s",
+      "percent": "%",
+      "times": "×",
+      "ms": "ms"
+    },
+    "separator": ", ",
+    "none": "None",
+    "choose": "Choose…",
+    "chooseFolder": "Choose a folder",
+    "chooseFile": "Choose a file",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "apply": "Apply"
+  },
+  "profile": {
+    "summary_one": "Hyprland · {count} display",
+    "summary_other": "Hyprland · {count} displays",
+    "edit": "Edit",
+    "group": {
+      "profile": "Profile",
+      "photo": "Photo"
+    },
+    "name": {
+      "label": "Name",
+      "description": "Shown next to your photo in the sidebar. Leave empty to use your system user name."
+    },
+    "photo": {
+      "label": "Photo",
+      "none": "No photo",
+      "change": "Change…",
+      "remove": "Remove photo",
+      "fileMissing": "File not found",
+      "linkFailed": "Couldn't load the link"
+    },
+    "sheet": {
+      "title": "Photo",
+      "file": "File",
+      "link": "Link",
+      "imageUrl": "Image URL",
+      "imageFile": "Image file",
+      "urlPlaceholder": "https://example.com/photo.png",
+      "filePlaceholder": "Choose an image",
+      "filterImages": "Images",
+      "hint": "Paste the address of an image.",
+      "hintFile": "Choose a PNG, JPEG, WebP or GIF image.",
+      "invalidUrl": "Links must start with https://",
+      "loaded": "Loaded · {width} × {height} px",
+      "noteLink": "Only this address is saved in settings.json.",
+      "noteFile": "Only the path of the file is saved in settings.json. Move or delete the file and the photo falls back to your initials.",
+      "tipGithub": "Tip: https://github.com/<user>.png uses your GitHub avatar."
+    }
+  },
+  "subnav": {
+    "island": {
+      "shape": "Size and shape"
+    },
+    "wallpapers": {
+      "size": "Picker size"
+    },
+    "topbar": {
+      "size": "Top bar size"
+    },
+    "dock": {
+      "size": "Dock size"
+    },
+    "appearance": {
+      "customize": "Customize",
+      "themes": "Themes"
+    },
+    "motion": {
+      "timing": "Timing"
+    }
+  },
+  "island": {
+    "note": {
+      "barMode": "These options apply when the top bar is in Island mode."
+    },
+    "mode": {
+      "title": "Bar mode",
+      "description": "The Island replaces the top bar and expands to show events.",
+      "bar": "Bar",
+      "island": "Island"
+    },
+    "group": {
+      "behavior": "Behavior",
+      "content": "Content",
+      "events": "Events"
+    },
+    "expandOnHover": {
+      "label": "Expand on hover",
+      "description": "Clicking always opens it."
+    },
+    "closeOnLeave": {
+      "label": "Close when the cursor leaves",
+      "description": "Collapses shortly after the cursor moves away."
+    },
+    "autoHide": {
+      "label": "Hide automatically",
+      "description": "Shows up when the cursor reaches the top center of the screen.",
+      "keywords": "autohide reveal hover hidden"
+    },
+    "reserveSpace": {
+      "label": "Reserve space",
+      "description": "Keeps windows from sliding under the collapsed Island.",
+      "disabled": "Not available while the Island hides automatically."
+    },
+    "autoCollapse": {
+      "label": "Collapse after",
+      "description": "How long an event stays open before the Island collapses."
+    },
+    "monitor": {
+      "label": "Monitor",
+      "description": "Which screen the Island appears on.",
+      "firstScreen": "First screen"
+    },
+    "showWorkspace": {
+      "label": "Workspace badge",
+      "description": "Shows the current workspace number in the collapsed Island."
+    },
+    "showTranscript": {
+      "label": "Dictation transcript",
+      "description": "Shows live text next to the waveform while you dictate."
+    },
+    "wallpaperInIsland": {
+      "label": "Wallpaper picker in the Island",
+      "description": "Opens the wallpaper picker inside the Island instead of a full overlay."
+    },
+    "events": {
+      "label": "Show in the Island",
+      "description": "Events that open the Island on their own.",
+      "player": "Player",
+      "volume": "Volume",
+      "network": "Network"
+    },
+    "shape": {
+      "label": "Size and shape",
+      "description": "Height, width, radius, top curve"
+    },
+    "shapePage": {
+      "collapsed": "Collapsed",
+      "hidden": "Hidden",
+      "expanded": "Expanded",
+      "height": "Height",
+      "width": "Width",
+      "radius": "Radius",
+      "flare": "Top curve",
+      "flareDescription": "Concave wave where the Island meets the screen edge.",
+      "hiddenHeight": "Visible strip",
+      "hiddenHeightDescription": "Height of the thin strip left while hidden.",
+      "hotspotWidth": "Hover area width",
+      "hotspotWidthDescription": "Width of the area at the top center that reveals the Island.",
+      "padding": "Padding",
+      "paddingDescription": "Inner spacing of the expanded Island.",
+      "maxWidth": "Maximum width",
+      "openMargin": "Popover padding",
+      "openMarginDescription": "Inner spacing when a popover is open."
+    }
+  },
+  "general": {
+    "group": {
+      "window": "Settings window",
+      "language": "Language",
+      "about": "About"
+    },
+    "shortcut": {
+      "label": "Open settings",
+      "description": "Bound in hyprland.conf. Change it there to use another shortcut.",
+      "super": "Super"
+    },
+    "language": {
+      "label": "Language",
+      "description": "Language of the shell interface."
+    },
+    "about": {
+      "name": "Yoru",
+      "description": "A Quickshell desktop shell for Hyprland.",
+      "github": "Open on GitHub"
+    }
+  },
+  "workspaces": {
+    "group": {
+      "count": "Workspaces"
+    },
+    "defaultCount": {
+      "label": "Always shown",
+      "description": "Workspaces always visible in the bar. Cannot exceed the maximum."
+    },
+    "maxCount": {
+      "label": "Maximum",
+      "description": "Most workspaces the bar will show. Cannot be lower than the number always shown."
+    },
+    "note": {
+      "limit": "Lower the number always shown first if you want a smaller maximum."
+    }
+  },
+  "wallpapers": {
+    "disabled": "Turn on the wallpaper picker to change this.",
+    "islandOnly": "Only available when the bar is in Island mode.",
+    "group": {
+      "library": "Library",
+      "picker": "Picker"
+    },
+    "enabled": {
+      "label": "Wallpaper picker",
+      "description": "Adds a picker you open with a keybind to browse and apply wallpapers."
+    },
+    "directory": {
+      "label": "Wallpapers folder",
+      "description": "Folder scanned for images and videos.",
+      "placeholder": "~/Pictures/Wallpapers"
+    },
+    "cacheDir": {
+      "label": "Thumbnail cache",
+      "description": "Where generated previews are stored.",
+      "placeholder": "~/.cache/yoru/wallpaper-thumbnails"
+    },
+    "roundedCards": {
+      "label": "Rounded cards",
+      "description": "Square cards use less memory on low-end machines."
+    },
+    "size": {
+      "label": "Picker size",
+      "description": "Overlay and card dimensions"
+    },
+    "sizePage": {
+      "overlay": "Overlay",
+      "cards": "Cards",
+      "width": "Width",
+      "height": "Height",
+      "radius": "Radius",
+      "cardsDescription": "Size of each wallpaper card."
+    }
+  },
+  "dictation": {
+    "disabled": "Turn on voice dictation to change this.",
+    "islandOnly": "Only available when the bar is in Island mode.",
+    "group": {
+      "options": "Options"
+    },
+    "enabled": {
+      "label": "Voice dictation",
+      "description": "Needs the yoru-speech daemon running to transcribe your voice."
+    },
+    "socketPath": {
+      "label": "Daemon socket",
+      "description": "Socket used to talk to yoru-speech. Leave empty for the default.",
+      "placeholder": "$XDG_RUNTIME_DIR/yoru-speech.sock"
+    }
+  },
+  "player": {
+    "variant": {
+      "title": "Layout",
+      "description": "How much of the player shows in the bar.",
+      "full": "Full",
+      "minimal": "Minimal",
+      "compact": "Compact"
+    },
+    "group": {
+      "behavior": "Behavior"
+    },
+    "visualizer": {
+      "label": "Audio visualizer",
+      "description": "Waveform from CAVA, drawn while music plays.",
+      "overridden": "Turned off by the current performance profile.",
+      "overriddenOn": "Forced on by a performance adjustment."
+    },
+    "performance": {
+      "label": "Performance",
+      "description": "The profile or an adjustment overrides this option."
+    },
+    "where": {
+      "label": "Where it appears",
+      "description": "The top bar zone or dock that holds the player.",
+      "left": "Top bar, left",
+      "center": "Top bar, center",
+      "right": "Top bar, right",
+      "dock": "Dock",
+      "none": "Not shown"
+    },
+    "nowPlaying": {
+      "source": "Spotify",
+      "sourceWeb": "Spotify (web)",
+      "playing": "Playing",
+      "paused": "Paused",
+      "nothing": "Nothing playing",
+      "hint": "Open Spotify to see the current track here.",
+      "open": "Open Spotify",
+      "unknownTrack": "Unknown track"
+    }
+  },
+  "performance": {
+    "profile": {
+      "title": "Profile",
+      "description": "A profile sets several options at once. Any adjustment below applies on top of it.",
+      "full": "Full",
+      "balanced": "Balanced",
+      "lite": "Lite"
+    },
+    "group": {
+      "tweaks": "Adjustments",
+      "displays": "Displays"
+    },
+    "tag": {
+      "fromProfile": "from profile",
+      "custom": "custom"
+    },
+    "dockPreview": {
+      "label": "Dock preview",
+      "description": "How window previews appear on the dock.",
+      "live": "Live",
+      "static": "Static",
+      "off": "Off"
+    },
+    "dockPreviewMaxWindows": {
+      "label": "Dock preview windows",
+      "description": "Most windows previewed per app."
+    },
+    "visualizer": {
+      "label": "Audio visualizer",
+      "description": "CAVA waveform in the player."
+    },
+    "animatedPreview": {
+      "label": "Animated wallpaper previews",
+      "description": "Play video and GIF wallpapers inside the picker."
+    },
+    "thumbWorkers": {
+      "label": "Thumbnail workers",
+      "description": "Parallel jobs that build wallpaper thumbnails."
+    },
+    "maxSourcePixels": {
+      "label": "Largest source image",
+      "description": "Bigger wallpapers are skipped when building thumbnails.",
+      "unit": "MP"
+    },
+    "memoryPoll": {
+      "label": "Memory reading",
+      "description": "How often the top bar reads memory use."
+    },
+    "screens": {
+      "label": "Dock displays",
+      "description": "Which displays show the dock.",
+      "all": "All displays",
+      "primary": "Primary only"
+    }
+  },
+  "displays": {
+    "none": "No displays detected.",
+    "notConnected": "Not connected",
+    "note": {
+      "hyprland": "Changes are applied to Hyprland straight away and you get 15 seconds to confirm them. Drag displays in the diagram to arrange them."
+    },
+    "tag": {
+      "primary": "Primary",
+      "dock": "Dock",
+      "island": "Island"
+    },
+    "group": {
+      "dock": "Dock",
+      "island": "Dynamic Island",
+      "display": "Display",
+      "arrangement": "Arrangement",
+      "saving": "Saving"
+    },
+    "dock": {
+      "label": "Show the dock on",
+      "description": "Choose which displays get a dock.",
+      "all": "All displays",
+      "primary": "Primary only",
+      "choose": "Choose…"
+    },
+    "island": {
+      "description": "Which display the Island appears on. The first display is the primary one."
+    },
+    "unavailable": "Couldn't read the displays from Hyprland.",
+    "resolution": {
+      "label": "Resolution",
+      "description": "Size of the picture sent to this display."
+    },
+    "refresh": {
+      "label": "Refresh rate",
+      "description": "How many times per second the display redraws.",
+      "hz": "{n} Hz"
+    },
+    "scale": {
+      "label": "Scale",
+      "description": "Looks like {size}",
+      "custom": {
+        "label": "Custom scale",
+        "description": "Any value that splits the resolution into whole pixels, such as 1.25.",
+        "placeholder": "1.25"
+      }
+    },
+    "rotation": {
+      "label": "Rotation",
+      "description": "Turn or flip the picture.",
+      "normal": "Normal",
+      "r90": "90°",
+      "r180": "180°",
+      "r270": "270°",
+      "flipped": "Flipped",
+      "flipped90": "Flipped, 90°",
+      "flipped180": "Flipped, 180°",
+      "flipped270": "Flipped, 270°"
+    },
+    "vrr": {
+      "label": "Variable refresh rate",
+      "description": "Match the refresh rate to what is on screen. Needs a display that supports it.",
+      "off": "Off",
+      "on": "On",
+      "fullscreen": "Fullscreen only"
+    },
+    "mirror": {
+      "label": "Mirror",
+      "description": "Show another display's picture on this one.",
+      "none": "Off",
+      "disabled": "Connect a second display to mirror."
+    },
+    "arrange": {
+      "hint": "Drag displays in the diagram to place them next to each other. With a display selected, the arrow keys move it by 10 px."
+    },
+    "pending": {
+      "message": "You have unapplied display changes.",
+      "apply": "Apply",
+      "revert": "Revert"
+    },
+    "keep": {
+      "title": "Keep these display settings?",
+      "message": "Reverting in {n} s.",
+      "confirm": "Keep changes",
+      "revert": "Revert"
+    },
+    "error": {
+      "scale": "A scale of {scale} doesn't split {res} into whole pixels on {name}. Try {suggest}.",
+      "overlap": "Displays can't overlap. Move {name} so it doesn't cover another display.",
+      "apply": "Hyprland rejected the change: {message}",
+      "save": "Couldn't save the display settings."
+    },
+    "saved": "Display settings saved",
+    "reverted": "Display settings reverted",
+    "source": {
+      "ok": {
+        "title": "Saved across restarts",
+        "description": "Kept in {path}, which Hyprland loads."
+      },
+      "missing": {
+        "title": "Display changes won't survive a restart",
+        "description": "Hyprland doesn't load Yoru's display file yet ({path})."
+      },
+      "noconf": {
+        "title": "hyprland.conf not found",
+        "description": "Looked for {path}. Display changes won't survive a restart."
+      },
+      "add": "Add to hyprland.conf",
+      "sheet": {
+        "title": "Add Yoru's display file to hyprland.conf?",
+        "message": "This appends the line below at the end of hyprland.conf, so it overrides generic monitor rules such as monitor=,preferred,auto,auto. A backup is saved as hyprland.conf.bak-yoru first.",
+        "confirm": "Add line"
+      },
+      "added": "Added to hyprland.conf",
+      "failed": "Couldn't edit hyprland.conf"
+    },
+    "nightLight": {
+      "group": "Night light",
+      "enabled": {
+        "label": "Night light",
+        "description": "Warms the screen colors to reduce blue light. Yoru runs its own gammastep and stops any other gammastep that is running (including one started by Hyprland), so only one program controls the screen color."
+      },
+      "status": {
+        "label": "Status",
+        "on": "Active at {n} K",
+        "waiting": "Waiting for the schedule ({from})",
+        "needsLocation": "Enter your latitude and longitude below",
+        "badSchedule": "Fix the schedule times below",
+        "error": "gammastep stopped ({error})",
+        "missing": "gammastep is not installed",
+        "starting": "Starting"
+      },
+      "temperature": {
+        "label": "Temperature",
+        "description": "Lower is warmer. 6500 K is the normal screen color."
+      },
+      "mode": {
+        "label": "When",
+        "description": "Keep it on all the time, between two times, or from sunset to sunrise at your location.",
+        "always": "Always",
+        "schedule": "Schedule",
+        "sun": "Sunset to sunrise"
+      },
+      "from": {
+        "label": "Turn on at",
+        "description": "Time of day, 24-hour format (HH:MM)."
+      },
+      "to": {
+        "label": "Turn off at",
+        "description": "Time of day, 24-hour format. It can be earlier than the start for an overnight schedule."
+      },
+      "time": {
+        "placeholder": "HH:MM",
+        "invalid": "Use the 24-hour format HH:MM, for example 20:00."
+      },
+      "latitude": {
+        "label": "Latitude",
+        "description": "Degrees, from -90 to 90. Needed to know when the sun sets.",
+        "placeholder": "-23.55",
+        "invalid": "Enter a number from -90 to 90."
+      },
+      "longitude": {
+        "label": "Longitude",
+        "description": "Degrees, from -180 to 180.",
+        "placeholder": "-46.63",
+        "invalid": "Enter a number from -180 to 180."
+      },
+      "conflict": "Your Hyprland config still starts gammastep at login: {file}:{line}  {text}. It will fight Yoru's night light every time you log in. Remove that line (Yoru does not edit the file)."
+    },
+    "brightness": {
+      "label": "Brightness",
+      "description": "Changes the real monitor brightness ({kind}).",
+      "detecting": "Detecting monitor brightness controls",
+      "kind": {
+        "ddc": "DDC/CI",
+        "backlight": "backlight"
+      },
+      "setup": {
+        "group": "Brightness setup",
+        "title": "Brightness control is not set up",
+        "missing": "Monitor brightness uses DDC/CI through ddcutil, which is not installed. Run these three steps, then log out and back in.",
+        "noi2c": "ddcutil is installed but found no monitor it can control. Check that the i2c-dev module is loaded and that you are in the i2c group (log out and back in after adding yourself), then check again.",
+        "check": "Check again",
+        "step1": "1. Install ddcutil",
+        "step2": "2. Load the i2c-dev module now and at every boot",
+        "step3": "3. Allow your user to use it, then log out and back in"
+      }
+    }
+  },
+  "topbar": {
+    "note": {
+      "islandMode": "The Dynamic Island is active, so these zones are not used. They apply when the top bar is in Bar mode."
+    },
+    "zone": {
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "empty": "No widgets"
+    },
+    "moveTo": {
+      "left": "Move to left",
+      "center": "Move to center",
+      "right": "Move to right"
+    },
+    "addWidget": "Add widget",
+    "widget": {
+      "workspaces": "Workspaces",
+      "clock": "Clock",
+      "player": "Player",
+      "memory": "Memory",
+      "network": "Network",
+      "volume": "Volume",
+      "battery": "Battery",
+      "bluetooth": "Bluetooth"
+    },
+    "group": {
+      "memory": "Memory widget"
+    },
+    "memoryPoll": {
+      "label": "Refresh interval",
+      "description": "How often the memory widget reads memory usage.",
+      "overridden": "The performance profile sets the refresh interval to the value shown."
+    },
+    "performance": {
+      "label": "Performance profile",
+      "description": "The active profile overrides the refresh interval."
+    },
+    "size": {
+      "label": "Size",
+      "description": "Corner radius and workspace dots."
+    },
+    "sizePage": {
+      "shape": "Cards",
+      "cardRadius": "Corner radius",
+      "cardRadiusDescription": "Rounding of the pills behind each widget.",
+      "workspaces": "Workspace dots",
+      "focusedSize": "Focused dot",
+      "focusedSizeDescription": "Size of the dot for the current workspace.",
+      "idleSize": "Idle dot",
+      "idleSizeDescription": "Size of the dots for other workspaces."
+    }
+  },
+  "dock": {
+    "autoHide": {
+      "title": "Hide automatically",
+      "description": "The dock hides and comes back when the cursor touches the bottom edge.",
+      "keywords": "autohide reveal hover hidden"
+    },
+    "pinned": {
+      "title": "Pinned apps",
+      "empty": "No apps pinned. Pinned apps stay in the dock when closed.",
+      "add": "Add app"
+    },
+    "sheet": {
+      "title": "Add app",
+      "search": "Search apps",
+      "empty": "No matching apps",
+      "hint": "Enter to add, Esc to close"
+    },
+    "preview": {
+      "title": "Window previews",
+      "mode": {
+        "label": "On hover",
+        "description": "What the dock shows when you hover an app with open windows.",
+        "overridden": "The performance profile sets this to the value shown."
+      },
+      "live": "Live",
+      "static": "Static",
+      "off": "Off",
+      "max": {
+        "label": "Maximum windows",
+        "description": "Windows listed per app in the preview.",
+        "overridden": "The performance profile sets this to the value shown."
+      }
+    },
+    "performance": {
+      "label": "Performance profile",
+      "description": "The active profile overrides the preview settings."
+    },
+    "size": {
+      "label": "Size",
+      "description": "Icons, panel, margins and padding."
+    },
+    "sizePage": {
+      "icons": "Icons",
+      "iconSize": "Icon size",
+      "iconSpacing": "Spacing",
+      "hoverPadding": "Hover padding",
+      "hoverDescription": "Space around an icon when the cursor is over it.",
+      "hoverRadius": "Hover radius",
+      "panel": "Panel",
+      "panelHeight": "Height",
+      "bottomMargin": "Bottom margin",
+      "bottomMarginDescription": "Gap between the dock and the screen edge.",
+      "radius": "Corner radius",
+      "previewRadius": "Preview radius",
+      "padding": "Padding",
+      "paddingTop": "Top",
+      "paddingBottom": "Bottom",
+      "paddingLeft": "Left",
+      "paddingRight": "Right"
+    }
+  },
+  "appearance": {
+    "theme": {
+      "title": "Theme",
+      "description": "A saved look: colors, fonts, corner radii and an optional wallpaper. Changes you make are saved into your own themes.",
+      "modified": "Modified",
+      "new": "New theme",
+      "saveAs": {
+        "label": "Save as new theme",
+        "description": "You changed a built-in theme. Keep your changes as a theme of your own.",
+        "action": "Save as..."
+      }
+    },
+    "group": {
+      "colors": "Colors",
+      "text": "Text"
+    },
+    "accent": {
+      "label": "Accent color",
+      "mono": "Monochrome",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "custom": "Custom color"
+    },
+    "glass": {
+      "label": "Surface opacity",
+      "description": "How solid the bar, dock, island and windows are. Lower values show more of the wallpaper."
+    },
+    "font": {
+      "ui": {
+        "label": "Interface font",
+        "description": "Used for labels and text."
+      },
+      "mono": {
+        "label": "Data font",
+        "description": "Used for numbers, paths and icons. Pick a Nerd Font to keep icons."
+      },
+      "search": "Search fonts"
+    },
+    "textSize": {
+      "label": "Text size",
+      "description": "Scales all interface text.",
+      "custom": "Sizes were customized individually.",
+      "small": "Small",
+      "normal": "Default",
+      "large": "Large"
+    },
+    "customize": {
+      "title": "Customize",
+      "description": "Every color, text size and corner radius.",
+      "group": {
+        "surfaces": "Surfaces",
+        "text": "Text colors",
+        "interaction": "Accent and interaction",
+        "previews": "Previews",
+        "fontSizes": "Text sizes",
+        "sizes": "Corner radii and sizes"
+      },
+      "sizes": {
+        "topbar": "Card radius and workspace dots.",
+        "island": "Shape, radius and padding.",
+        "dock": "Panel, icons and radius.",
+        "wallpapers": "Picker size and card radius.",
+        "settings": "This window's layout."
+      }
+    },
+    "token": {
+      "shellSurface": "Bar and dock surface",
+      "shellSurfaceElevated": "Island and popup surface",
+      "windowSurface": "Window background",
+      "sidebarSurface": "Sidebar",
+      "cardSurface": "Card",
+      "popoverSurface": "Menus and toasts",
+      "cardPlaceholder": "Card placeholder",
+      "scrim": "Shadow and scrim",
+      "textPrimary": "Primary text",
+      "textSecondary": "Secondary text",
+      "textMuted": "Muted text",
+      "textDisabled": "Disabled text",
+      "textOnLight": "Text on light",
+      "stateDanger": "Danger",
+      "accent": "Accent",
+      "accentInk": "Text on accent",
+      "selection": "Selection",
+      "hoverSoft": "Hover",
+      "hoverStrong": "Hover (strong)",
+      "border": "Border",
+      "inputBorder": "Input border",
+      "focusRing": "Focus ring",
+      "modified": "Changed marker",
+      "indicatorActive": "Active indicator",
+      "indicatorInactive": "Inactive indicator",
+      "previewTop": "Preview wallpaper (top)",
+      "previewBottom": "Preview wallpaper (bottom)",
+      "notch": "Preview island"
+    },
+    "fontSize": {
+      "xs": "Extra small",
+      "sm": "Small",
+      "md": "Medium",
+      "base": "Base"
+    },
+    "themes": {
+      "title": "Manage themes",
+      "description": "Create, rename, duplicate and delete themes, and set their wallpaper."
+    }
+  },
+  "motion": {
+    "group": {
+      "global": "Animations"
+    },
+    "speed": {
+      "label": "Speed",
+      "description": "Higher is faster. Applies to every animation in the shell."
+    },
+    "reduce": {
+      "label": "Reduce motion",
+      "description": "Makes every animation instant. Delays such as auto-hide stay the same."
+    },
+    "timing": {
+      "title": "Timing",
+      "description": "Base durations and easing curves.",
+      "durations": "Durations",
+      "curves": "Easing curves"
+    },
+    "duration": {
+      "instant": {
+        "label": "Instant duration",
+        "description": "The quickest feedback, such as presses."
+      },
+      "fast": {
+        "label": "Fast duration",
+        "description": "Hovers, fades and small transitions."
+      },
+      "normal": {
+        "label": "Normal duration",
+        "description": "Most movement and resizing."
+      },
+      "medium": {
+        "label": "Medium duration",
+        "description": "Larger transitions. Also the auto-hide delay."
+      },
+      "slow": {
+        "label": "Slow duration",
+        "description": "Long, deliberate transitions. Also sets how long toasts stay."
+      },
+      "playerProgress": {
+        "label": "Player progress",
+        "description": "How smoothly the progress bar advances."
+      },
+      "marqueePause": {
+        "label": "Marquee pause",
+        "description": "How long scrolling track titles wait at each end. Not affected by speed."
+      }
+    },
+    "curve": {
+      "linear": "Linear",
+      "inQuad": "Ease in (quad)",
+      "outQuad": "Ease out (quad)",
+      "inOutQuad": "Ease in-out (quad)",
+      "inCubic": "Ease in (cubic)",
+      "outCubic": "Ease out (cubic)",
+      "inOutCubic": "Ease in-out (cubic)",
+      "inOutSine": "Ease in-out (sine)",
+      "outBack": "Ease out (overshoot)"
+    },
+    "curveSlot": {
+      "linear": {
+        "label": "Steady motion",
+        "description": "Progress bars and continuous movement."
+      },
+      "inOutQuad": {
+        "label": "Smooth",
+        "description": "Movement that starts and ends gently."
+      },
+      "inCubic": {
+        "label": "Exit",
+        "description": "Elements leaving the screen."
+      },
+      "outCubic": {
+        "label": "Entrance",
+        "description": "Elements arriving and most fades."
+      }
+    }
+  },
+  "search": {
+    "shortcut": "Ctrl K",
+    "empty": "No results",
+    "results_one": "{count} result",
+    "results_other": "{count} results",
+    "hint": {
+      "navigate": "navigate",
+      "open": "open",
+      "clear": "clear"
+    },
+    "key": {
+      "esc": "Esc"
+    },
+    "keywords": {
+      "profile": "account avatar photo picture name user",
+      "general": "language locale shortcut keybind about",
+      "appearance": "theme themes wallpaper colors colours fonts accent dark light",
+      "motion": "animation speed reduce motion transitions",
+      "topbar": "bar panel widgets clock tray",
+      "island": "notch dynamic island pill events",
+      "dock": "taskbar launcher apps pinned",
+      "workspaces": "desktops virtual",
+      "displays": "monitors screens outputs",
+      "player": "music spotify media visualizer cava",
+      "wallpapers": "background images picker",
+      "dictation": "voice speech microphone transcribe",
+      "performance": "speed memory ram cpu lite battery low-end",
+      "advanced": "file import export backup reset cache json",
+      "sound": "volume audio speakers headphones microphone mute output input devices",
+      "bluetooth": "bluetooth headphones pair pairing devices wireless earbuds speaker connect",
+      "network": "wifi wi-fi wireless internet ethernet cable lan ip address password router connection online",
+      "shortcuts": "shortcut shortcuts keybind keybinding hotkey keyboard keys bind"
+    }
+  },
+  "advanced": {
+    "group": {
+      "file": "Settings file",
+      "reset": "Reset",
+      "cache": "Images cache"
+    },
+    "file": {
+      "label": "Settings file",
+      "description": "Everything you change here is saved in this file.",
+      "open": "Open",
+      "showInFolder": "Show in folder"
+    },
+    "reload": {
+      "label": "Reload from disk",
+      "description": "Read the file again after editing it by hand.",
+      "button": "Reload",
+      "done": "Settings reloaded"
+    },
+    "export": {
+      "label": "Export",
+      "description": "Save a copy of the settings file.",
+      "button": "Export…",
+      "dialogTitle": "Export settings",
+      "fileName": "yoru-settings.json",
+      "done": "Settings exported",
+      "failed": "Couldn't export the settings"
+    },
+    "import": {
+      "label": "Import",
+      "description": "Apply the values from another settings file.",
+      "button": "Import…",
+      "dialogTitle": "Import settings",
+      "filter": "JSON files",
+      "invalid": "This is not a valid settings file.",
+      "unreadable": "Couldn't read that file.",
+      "sheet": {
+        "title": "Import settings",
+        "willChange_one": "{count} value will change.",
+        "willChange_other": "{count} values will change.",
+        "nothing": "Nothing to change. This file matches your current settings.",
+        "skipped_one": "{count} value has the wrong type and is skipped.",
+        "skipped_other": "{count} values have the wrong type and are skipped.",
+        "unknown_one": "{count} unknown setting is ignored.",
+        "unknown_other": "{count} unknown settings are ignored.",
+        "confirm": "Import"
+      },
+      "done_one": "Imported {count} value",
+      "done_other": "Imported {count} values"
+    },
+    "restore": {
+      "label": "Restore all defaults",
+      "description": "Sets every setting on every page back to its default.",
+      "button": "Restore all…",
+      "sheet": {
+        "title": "Restore all defaults?",
+        "message": "Every setting goes back to its default value, including your name and photo. You can undo this right after.",
+        "confirm": "Restore all"
+      }
+    },
+    "cache": {
+      "label": "Cache size",
+      "description": "Downloaded profile photos and album covers. They are fetched again when needed.",
+      "empty": "Empty",
+      "kb": "{value} KB",
+      "mb": "{value} MB",
+      "clear": "Clear cache",
+      "cleared": "Cache cleared"
+    }
+  },
+  "themes": {
+    "applied": "Theme \"{name}\" applied",
+    "created": "Theme \"{name}\" created",
+    "duplicated": "Duplicated \"{name}\"",
+    "deleted": "Theme \"{name}\" deleted",
+    "copyName": "{name} copy",
+    "noWallpaper": "No wallpaper",
+    "apply": "Apply",
+    "name": {
+      "placeholder": "Theme name"
+    },
+    "tag": {
+      "builtin": "Built-in",
+      "active": "Active"
+    },
+    "group": {
+      "all": "Themes",
+      "wallpaper": "Wallpaper of the active theme"
+    },
+    "fromCurrent": {
+      "label": "New theme from current look",
+      "description": "Saves your current colors, fonts and corner radii as a new theme and makes it active.",
+      "action": "New theme"
+    },
+    "new": {
+      "title": "New theme",
+      "message": "It starts from the look you have now. Changes you make afterwards are saved into it.",
+      "confirm": "Create"
+    },
+    "rename": {
+      "title": "Rename theme",
+      "confirm": "Rename"
+    },
+    "delete": {
+      "title": "Delete \"{name}\"?",
+      "message": "The theme file is removed. Your current look stays as it is.",
+      "messageActive": "The theme file is removed and Yoru is applied instead.",
+      "confirm": "Delete"
+    },
+    "menu": {
+      "duplicate": "Duplicate",
+      "rename": "Rename",
+      "show": "Show themes folder",
+      "delete": "Delete"
+    },
+    "wallpaper": {
+      "label": "Wallpaper",
+      "description": "Applied when \"{name}\" is applied. Leave empty to keep the current wallpaper.",
+      "placeholder": "No wallpaper",
+      "current": "Current wallpaper",
+      "remove": "Remove"
+    }
+  },
+  "sound": {
+    "output": {
+      "title": "Output",
+      "device": "Output device",
+      "volume": "Output volume",
+      "mute": "Mute output"
+    },
+    "input": {
+      "title": "Input",
+      "device": "Input device",
+      "volume": "Input volume",
+      "mute": "Mute input"
+    },
+    "apps": {
+      "title": "Applications",
+      "empty": "No apps are playing sound"
+    }
+  },
+  "colorPicker": {
+    "pickFromScreen": "Pick from screen",
+    "picking": "Click a pixel to pick it"
+  },
+  "bluetooth": {
+    "power": {
+      "title": "Bluetooth",
+      "on": "On",
+      "off": "Off",
+      "discoverable": "Discoverable as “{name}”",
+      "enabling": "Turning on…",
+      "disabling": "Turning off…"
+    },
+    "mine": {
+      "title": "My devices",
+      "empty": "No paired devices yet. Pair one from the list below."
+    },
+    "nearby": {
+      "title": "Nearby devices",
+      "searching": "Searching for devices…",
+      "empty": "No new devices found. Put your device in pairing mode.",
+      "off": "Turn Bluetooth on to find nearby devices."
+    },
+    "status": {
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "connecting": "Connecting…",
+      "disconnecting": "Disconnecting…",
+      "pairing": "Pairing…",
+      "battery": "{percent}% battery"
+    },
+    "action": {
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "pair": "Pair",
+      "cancel": "Cancel",
+      "forget": "Forget this device",
+      "trust": "Trust this device",
+      "untrust": "Stop trusting this device",
+      "more": "More options"
+    },
+    "error": {
+      "connect": "Couldn't connect. Make sure the device is on and in range.",
+      "pair": "Couldn't pair. Put the device in pairing mode and try again."
+    },
+    "unavailable": {
+      "title": "Bluetooth service isn't running",
+      "reason": "The BlueZ service is not installed or not started, so Yoru can't talk to Bluetooth.",
+      "hint": "Install it and start the service:",
+      "recheck": "Check again"
+    },
+    "noAdapter": {
+      "title": "No Bluetooth adapter found",
+      "reason": "The Bluetooth service is running, but no adapter was detected.",
+      "hint": "Plug in a Bluetooth adapter, or check that your hardware isn't disabled in firmware or by a hardware switch."
+    },
+    "blocked": {
+      "title": "Bluetooth is blocked",
+      "reason": "The adapter is blocked by rfkill or a hardware switch.",
+      "hint": "Unblock it with:"
+    }
+  },
+  "network": {
+    "loading": "Looking for network devices…",
+    "wifi": {
+      "title": "Wi-Fi",
+      "power": {
+        "title": "Wi-Fi"
+      },
+      "off": "Wi-Fi is turned off",
+      "hwOff": "Wi-Fi is switched off by a hardware key or rfkill.",
+      "connectedTo": "Connected to {name}",
+      "notConnected": "Not connected to a network",
+      "refresh": "Refresh networks"
+    },
+    "networks": {
+      "title": "Networks",
+      "scanning": "Looking for networks…",
+      "empty": "No networks found. Move closer to your router and refresh."
+    },
+    "status": {
+      "connected": "Connected",
+      "connecting": "Connecting…",
+      "saved": "Saved",
+      "disconnected": "Not connected"
+    },
+    "security": {
+      "open": "Open"
+    },
+    "signal": "{percent}% signal",
+    "action": {
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "forget": "Forget this network",
+      "more": "More options"
+    },
+    "other": {
+      "title": "Other network…",
+      "description": "Join a hidden network by entering its name.",
+      "join": "Join…"
+    },
+    "sheet": {
+      "title": "Enter the password for “{name}”",
+      "hiddenTitle": "Join a hidden network",
+      "message": "The password is handed to NetworkManager, which stores it. Yoru does not keep it.",
+      "hiddenMessage": "Enter the network name and, if it is secured, its password.",
+      "ssid": "Network name",
+      "password": "Password"
+    },
+    "error": {
+      "wrongPassword": "Could not connect. Check the password and try again.",
+      "connect": "Could not connect to this network.",
+      "forget": "Could not forget this network.",
+      "radio": "Could not change the Wi-Fi setting.",
+      "disconnect": "Could not disconnect."
+    },
+    "noAdapter": {
+      "title": "No Wi-Fi adapter",
+      "reason": "This computer has no Wi-Fi device, so there are no wireless networks to show.",
+      "hint": "Wired connections still work. Plug in a Wi-Fi adapter and it will appear here."
+    },
+    "wired": {
+      "title": "Wired",
+      "empty": "No wired network adapter found.",
+      "unplugged": "Cable unplugged"
+    },
+    "unavailable": {
+      "title": "NetworkManager is not running",
+      "reason": "Yoru reads and changes network settings through NetworkManager.",
+      "hint": "Install and start it:",
+      "recheck": "Check again"
+    }
+  },
+  "shortcuts": {
+    "note": {
+      "grab": "Click a shortcut, then press the keys you want. Esc cancels and Backspace clears it. Combinations Hyprland already uses, such as the one that opens this window, never reach it, so they can't be recorded here."
+    },
+    "group": {
+      "settings": "Settings window",
+      "island": "Dynamic Island",
+      "wallpaper": "Wallpaper",
+      "themes": "Themes",
+      "bluetooth": "Bluetooth",
+      "display": "Display",
+      "saving": "Saving",
+      "other": "Other Hyprland shortcuts"
+    },
+    "action": {
+      "settingsToggle": {
+        "label": "Open or close settings",
+        "description": "Shows this window, or hides it when it's open.",
+        "keywords": "settings preferences window toggle"
+      },
+      "settingsThemes": {
+        "label": "Open Themes",
+        "description": "Jumps straight to the theme list.",
+        "keywords": "appearance theme"
+      },
+      "settingsDisplays": {
+        "label": "Open Displays",
+        "description": "Jumps straight to the display settings.",
+        "keywords": "monitor screen resolution"
+      },
+      "settingsBluetooth": {
+        "label": "Open Bluetooth",
+        "description": "Jumps straight to the Bluetooth settings.",
+        "keywords": "devices"
+      },
+      "islandToggle": {
+        "label": "Toggle Dynamic Island",
+        "description": "Expands the island, or collapses it when it's open.",
+        "keywords": "notch"
+      },
+      "islandExpand": {
+        "label": "Expand Dynamic Island",
+        "description": "Opens the island.",
+        "keywords": "notch"
+      },
+      "islandCollapse": {
+        "label": "Collapse Dynamic Island",
+        "description": "Closes the island.",
+        "keywords": "notch"
+      },
+      "wallpaperToggle": {
+        "label": "Show wallpaper picker",
+        "description": "Opens or closes the wallpaper picker.",
+        "keywords": "background wallpapers"
+      },
+      "themeNext": {
+        "label": "Next theme",
+        "description": "Switches to the next theme in the list.",
+        "keywords": "appearance colors"
+      },
+      "bluetoothPower": {
+        "label": "Turn Bluetooth on or off",
+        "description": "Toggles the Bluetooth adapter.",
+        "keywords": "adapter radio"
+      },
+      "nightlightToggle": {
+        "label": "Toggle night light",
+        "description": "Turns the warm screen tint on or off.",
+        "keywords": "gammastep blue light"
+      },
+      "brightnessUp": {
+        "label": "Brightness up",
+        "description": "Raises the brightness by 5%.",
+        "keywords": "backlight"
+      },
+      "brightnessDown": {
+        "label": "Brightness down",
+        "description": "Lowers the brightness by 5%.",
+        "keywords": "backlight"
+      }
+    },
+    "recorder": {
+      "notSet": "Not set",
+      "press": "Press keys…"
+    },
+    "external": {
+      "tag": "Set in hyprland.conf",
+      "hint": "This shortcut is set in your hyprland.conf. Change it there."
+    },
+    "conflict": {
+      "message": "{combo} is also used by {names}. Both would run.",
+      "useAnyway": "Use anyway"
+    },
+    "error": {
+      "apply": "Couldn't apply the shortcut to Hyprland: {message}",
+      "save": "Couldn't save the shortcuts file"
+    },
+    "source": {
+      "ok": {
+        "title": "Saved across restarts",
+        "description": "Kept in {path}, which Hyprland loads."
+      },
+      "missing": {
+        "title": "Shortcuts won't survive a restart",
+        "description": "Hyprland doesn't load Yoru's shortcuts file yet ({path})."
+      },
+      "noconf": {
+        "title": "hyprland.conf not found",
+        "description": "Looked for {path}. Shortcuts won't survive a restart."
+      },
+      "add": "Add to hyprland.conf",
+      "sheet": {
+        "title": "Add Yoru's shortcuts file to hyprland.conf?",
+        "message": "This appends the line below at the end of hyprland.conf. A backup is saved as hyprland.conf.bak-yoru-shortcuts first. If you prefer, add the line yourself.",
+        "confirm": "Add line"
+      },
+      "added": "Added to hyprland.conf",
+      "failed": "Couldn't edit hyprland.conf"
+    },
+    "other": {
+      "label": "Show other Hyprland shortcuts",
+      "description": "Read-only. Edit them in hyprland.conf.",
+      "search": "Filter other shortcuts",
+      "filter": "Filter shortcuts",
+      "empty": "No shortcuts match"
+    },
+    "key": {
+      "super": "Super",
+      "ctrl": "Ctrl",
+      "alt": "Alt",
+      "shift": "Shift",
+      "space": "Space",
+      "return": "Return",
+      "tab": "Tab",
+      "escape": "Esc",
+      "backspace": "Backspace",
+      "delete": "Del",
+      "insert": "Ins",
+      "home": "Home",
+      "end": "End",
+      "print": "Print",
+      "pageUp": "PgUp",
+      "pageDown": "PgDn"
+    }
+  }
+}

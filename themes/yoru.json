@@ -1,0 +1,13 @@
+{
+  "name": "Yoru",
+  "version": 1,
+  "wallpaper": "",
+  "colors": {
+    "shellSurface": "#9e141212",
+    "shellSurfaceElevated": "#b8141212",
+    "windowSurface": "#eb141212",
+    "sidebarSurface": "#09ffffff",
+    "cardSurface": "#0dffffff",
+    "popoverSurface": "#262222"
+  }
+}

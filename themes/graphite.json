@@ -1,0 +1,13 @@
+{
+  "name": "Graphite",
+  "version": 1,
+  "wallpaper": "",
+  "colors": {
+    "shellSurface": "#a62a2a2c",
+    "shellSurfaceElevated": "#bd323234",
+    "windowSurface": "#ee242426",
+    "sidebarSurface": "#0affffff",
+    "cardSurface": "#0fffffff",
+    "popoverSurface": "#2e2e30"
+  }
+}

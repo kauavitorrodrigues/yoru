@@ -1,0 +1,13 @@
+{
+  "name": "Solid",
+  "version": 1,
+  "wallpaper": "",
+  "colors": {
+    "shellSurface": "#ff141212",
+    "shellSurfaceElevated": "#ff1d1b1b",
+    "windowSurface": "#ff141212",
+    "sidebarSurface": "#0cffffff",
+    "cardSurface": "#10ffffff",
+    "popoverSurface": "#2a2626"
+  }
+}
