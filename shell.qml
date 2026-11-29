@@ -30,7 +30,14 @@ ShellRoot {
 
     LazyLoader {
         active: Settings.layout.topbar.mode === "island"
-        component: Island {}
+        // albq: one island per monitor, or only modules.island.monitor when it is set.
+        component: Variants {
+            model: Settings.modules.island.monitor === "" ? Quickshell.screens : Quickshell.screens.filter(s => s.name === Settings.modules.island.monitor)
+            Island {
+                required property var modelData
+                targetScreen: modelData
+            }
+        }
     }
 
     Dock {}
