@@ -28,14 +28,14 @@ The script, in order:
 3. Creates a persistent virtual **Yoru Spotify Sink** in PipeWire (`~/.config/pipewire/pipewire.conf.d/yoru-spotify-sink.conf`). Spotify plays into it so CAVA can capture it in isolation, and a loopback forwards the audio to your real output.
 4. Adds a WirePlumber rule (`~/.config/wireplumber/wireplumber.conf.d/51-yoru-spotify-routing.conf`) that routes Spotify to that sink on launch.
 5. Restarts PipeWire, pipewire-pulse and WirePlumber, and checks that `spotify_sink` exists.
-6. Copies the CAVA config to `~/.config/cava/configs/yoru.conf`. If a different file is already there it is saved once as `yoru.conf.bak`.
+6. Copies the CAVA configs to `~/.config/cava/configs/`: `yoru.conf` (player waveform) and `mic.conf` (voice dictation waveform). If a different file is already there it is saved once as `<name>.bak`.
 7. Symlinks the repo to `~/.config/quickshell/yoru`. An existing symlink is relinked; an existing non-symlink path is **replaced**.
 8. Creates `~/.config/yoru/settings.json` when it does not exist (see the note below).
 9. Prints the optional Hyprland lines for the Settings shortcut.
 
 All paths honor `$XDG_CONFIG_HOME`.
 
-> The starter `settings.json` written by the script is only a stub (`{"dock": {"pinnedApps": []}}`). That `dock` key is not part of the current schema (pins live at `layout.dock.pinnedApps`), so it is ignored. The shell rewrites the file with the full schema the first time it saves a setting, see [Configuration](configuration.md#how-the-file-is-written).
+> The starter `settings.json` written by the script is only a stub (`{"layout": {"dock": {"pinnedApps": []}}}`). The shell fills in the full schema the first time it saves a setting, see [Configuration](configuration.md#how-the-file-is-written).
 
 ## Start Yoru
 

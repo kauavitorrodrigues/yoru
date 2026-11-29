@@ -34,7 +34,7 @@ Yoru connects to the socket, sends a `subscribe_events` request and reconnects e
 
 ## Microphone waveform config
 
-The microphone waveform runs `cava` against your default input, using `~/.config/cava/configs/mic.conf` with an `@SOURCE@` placeholder that Yoru replaces with the output of `pactl get-default-source` at the start of each recording. **This file is not shipped in the repository and `install.sh` does not create it**, so create it yourself if the indicator stays flat. Start from `~/.config/cava/configs/yoru.conf`, change the input and raise the bar count: the indicator samples every third bar of the first 50 (17 bars), and expects the same raw ASCII output as the player config:
+The microphone waveform runs `cava` against your default input, using `~/.config/cava/configs/mic.conf` with an `@SOURCE@` placeholder that Yoru replaces with the output of `pactl get-default-source` at the start of each recording. `install.sh` (and `update.sh`) install this file from `.config/cava/mic.conf` in the repository; a different file already there is saved once as `mic.conf.bak`. To tune it, edit the repository copy and re-run `./update.sh --force`, or edit the installed file directly. The indicator samples every third bar of the first 50 (17 bars) and expects raw ASCII output, so keep these lines:
 
 ```ini
 [general]
@@ -43,6 +43,10 @@ bars = 50
 [input]
 method = pipewire
 source = @SOURCE@
+
+[output]
+method = raw
+data_format = ascii
 ```
 
 `pactl` comes with `pipewire-pulse`. Dictation has no Yoru IPC target, and Yoru never starts or stops a recording; it only reacts to the daemon's events.

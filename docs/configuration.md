@@ -18,7 +18,7 @@ Everything the window changes is written to `~/.config/yoru/settings.json` (it f
 The shell keeps the whole schema in memory and rewrites the **entire file** shortly after any change (writes are debounced by 80 ms). The result is that:
 
 - the file is **reformatted** and lists every key the shell knows, with its current value, once you change anything from the window;
-- keys the shell does not know are dropped on that rewrite (for example the obsolete `dock` block written by older `install.sh` versions);
+- keys the shell does not know are dropped on that rewrite (for example the top-level `dock` block that `install.sh` wrote before it switched to `layout.dock.pinnedApps`);
 - a hand edit made while the shell has an unsaved change loses to the change in memory, which is written first.
 
 For a checked load of someone else's file use **Import** in Settings > Advanced: wrong types are skipped and unknown keys ignored before anything is applied.
