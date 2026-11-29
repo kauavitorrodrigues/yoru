@@ -18,7 +18,14 @@ ShellRoot {
 
     LazyLoader {
         active: Settings.layout.topbar.mode !== "island"
-        component: TopBar {}
+        // albq: one bar per monitor (upstream draws a single bar on the default screen).
+        component: Variants {
+            model: Quickshell.screens
+            TopBar {
+                required property var modelData
+                screen: modelData
+            }
+        }
     }
 
     LazyLoader {
