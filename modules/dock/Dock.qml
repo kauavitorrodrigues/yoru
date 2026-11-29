@@ -30,7 +30,7 @@ Scope {
             // doesn't flicker the dock away.
             Timer {
                 id: hideTimer
-                interval: Appearance.animation.medium
+                interval: Appearance.animation.hideDelay
                 onTriggered: screenScope.revealed = false
             }
 

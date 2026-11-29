@@ -12,6 +12,11 @@ Singleton {
     property string filePath: configDir + "/yoru/settings.json"
     property bool ready: false
 
+    // Emitted for every leaf written through set() (also by reset / restoreSnapshot).
+    signal changed(string path)
+
+    property alias general: settingsJsonAdapter.general
+    property alias profile: settingsJsonAdapter.profile
     property alias layout: settingsJsonAdapter.layout
     property alias modules: settingsJsonAdapter.modules
     property alias appearance: settingsJsonAdapter.appearance
@@ -73,18 +78,219 @@ Singleton {
         return matches(screen);
     }
 
+    // ---- Path API ("modules.island.autoHide") ----------------------------------
+
+    function _isObj(v) {
+        return v !== null && typeof v === "object" && v.length === undefined;
+    }
+
+    function _isList(v) {
+        return v !== null && typeof v === "object" && v.length !== undefined;
+    }
+
+    // Walks a dotted path from `base`; returns { ok, parent, key, value }.
+    function _walk(base, path) {
+        const keys = String(path).split(".");
+        let obj = base;
+        for (let i = 0; i < keys.length - 1; i++) {
+            obj = _isObj(obj) ? obj[keys[i]] : undefined;
+            if (!_isObj(obj))
+                return {
+                    ok: false
+                };
+        }
+        const key = keys[keys.length - 1];
+        if (!key || !_isObj(obj) || typeof obj[key] === "function" || key === "objectName")
+            return {
+                ok: false
+            };
+        const value = obj[key];
+        return {
+            ok: value !== undefined,
+            parent: obj,
+            key: key,
+            value: value
+        };
+    }
+
+    function _equal(a, b) {
+        if (_isList(a) !== _isList(b))
+            return false;
+        if (_isList(a) && _isList(b)) {
+            if (a.length !== b.length)
+                return false;
+            for (let i = 0; i < a.length; i++) {
+                if (!_equal(a[i], b[i]))
+                    return false;
+            }
+            return true;
+        }
+        if (_isObj(a) || _isObj(b))
+            return a === b;
+        return a === b || (a !== null && b !== null && a !== undefined && b !== undefined && String(a) === String(b));
+    }
+
+    function _copy(v) {
+        return _isList(v) ? Array.prototype.slice.call(v) : v;
+    }
+
+    function _leaves(obj, prefix, out) {
+        for (const k in obj) {
+            if (k === "objectName" || typeof obj[k] === "function")
+                continue;
+            const v = obj[k];
+            if (_isObj(v))
+                _leaves(v, prefix + k + ".", out);
+            else
+                out.push(prefix + k);
+        }
+        return out;
+    }
+
+    function get(path) {
+        const r = _walk(settingsJsonAdapter, path);
+        if (!r.ok) {
+            console.warn("Settings.get: unknown path '" + path + "'");
+            return undefined;
+        }
+        return r.value;
+    }
+
+    // Used by TaskbarApps.togglePin (right-click on a dock icon pins/unpins it).
+    function setDockPinnedApps(apps) {
+        set("layout.dock.pinnedApps", apps);
+    }
+
+    function set(path, value) {
+        const r = _walk(settingsJsonAdapter, path);
+        if (!r.ok || _isObj(r.value)) {
+            console.warn("Settings.set: unknown or non-leaf path '" + path + "'");
+            return;
+        }
+        r.parent[r.key] = _copy(value);
+        changed(path);
+        if (path === "modules.workspaces.maxCount" || path === "modules.workspaces.defaultCount")
+            _settleWorkspaces(path === "modules.workspaces.maxCount");
+    }
+
+    // defaultCount never exceeds maxCount: whichever one was just written wins.
+    function _settleWorkspaces(changedMax) {
+        const ws = settingsJsonAdapter.modules.workspaces;
+        if (ws.defaultCount <= ws.maxCount)
+            return;
+        if (changedMax)
+            ws.defaultCount = Math.max(1, ws.maxCount);
+        else
+            ws.maxCount = ws.defaultCount;
+    }
+
+    function defaultValue(path) {
+        const r = _walk(SettingsDefaults.tree, path);
+        if (!r.ok) {
+            console.warn("Settings.defaultValue: unknown path '" + path + "'");
+            return undefined;
+        }
+        return r.value;
+    }
+
+    function isDefault(path) {
+        const cur = _walk(settingsJsonAdapter, path);
+        const def = _walk(SettingsDefaults.tree, path);
+        if (!cur.ok || !def.ok)
+            return true;
+        return _equal(cur.value, def.value);
+    }
+
+    function reset(path) {
+        const def = _walk(SettingsDefaults.tree, path);
+        if (!def.ok || _isObj(def.value)) {
+            console.warn("Settings.reset: unknown or non-leaf path '" + path + "'");
+            return;
+        }
+        set(path, def.value);
+    }
+
+    // Resets every leaf under `prefix` (a section path, or a single leaf).
+    function resetSection(prefix) {
+        const def = _walk(SettingsDefaults.tree, prefix);
+        if (!def.ok) {
+            console.warn("Settings.resetSection: unknown path '" + prefix + "'");
+            return;
+        }
+        const paths = _isObj(def.value) ? _leaves(def.value, prefix + ".", []) : [prefix];
+        for (const p of paths)
+            reset(p);
+    }
+
+    // Every leaf path under `prefix` in the schema (a leaf prefix yields itself).
+    function leavesOf(prefix) {
+        const def = _walk(SettingsDefaults.tree, prefix);
+        if (!def.ok)
+            return [];
+        return _isObj(def.value) ? _leaves(def.value, prefix + ".", []) : [prefix];
+    }
+
+    // True when every leaf under `prefix` is at its default. Reactive in bindings
+    // (it reads the live values).
+    function isSectionDefault(prefix) {
+        const paths = leavesOf(prefix);
+        for (let i = 0; i < paths.length; i++) {
+            if (!isDefault(paths[i]))
+                return false;
+        }
+        return true;
+    }
+
+    // Current values of every leaf under the given prefixes: { path: value }.
+    function snapshot(prefixes) {
+        const out = {};
+        for (const pre of prefixes) {
+            for (const p of leavesOf(pre))
+                out[p] = _copy(get(p));
+        }
+        return out;
+    }
+
+    // Writes a snapshot() result back.
+    function restoreSnapshot(snap) {
+        for (const p in snap)
+            set(p, snap[p]);
+    }
+
+    // Re-reads the file from disk, keeping any edit still waiting to be written.
+    function reload() {
+        fileReloadTimer.stop();
+        if (fileWriteTimer.running) {
+            fileWriteTimer.stop();
+            settingsFileView.writeAdapter();
+        }
+        settingsFileView.reload();
+    }
+
+    // Time of our own last write: the watcher event it causes must not reload the
+    // file over a value set in the meantime.
+    property double _lastWrite: 0
+
     Timer {
         id: fileReloadTimer
         interval: 80
         repeat: false
-        onTriggered: settingsFileView.reload()
+        onTriggered: {
+            // A write is pending: it is newer than the file, so it wins.
+            if (fileWriteTimer.running)
+                return;
+            settingsFileView.reload();
+        }
     }
 
     Timer {
         id: fileWriteTimer
         interval: 80
         repeat: false
-        onTriggered: settingsFileView.writeAdapter()
+        onTriggered: {
+            root._lastWrite = Date.now();
+            settingsFileView.writeAdapter();
+        }
     }
 
     FileView {
@@ -92,7 +298,11 @@ Singleton {
         path: root.filePath
         watchChanges: true
 
-        onFileChanged: fileReloadTimer.restart()
+        onFileChanged: {
+            if (fileWriteTimer.running || Date.now() - root._lastWrite < 300)
+                return;
+            fileReloadTimer.restart();
+        }
         onAdapterUpdated: fileWriteTimer.restart()
         onLoaded: root.ready = true
         onLoadFailed: error => {
@@ -103,175 +313,8 @@ Singleton {
             }
         }
 
-        adapter: JsonAdapter {
+        adapter: SettingsTree {
             id: settingsJsonAdapter
-
-            property JsonObject layout: JsonObject {
-                property JsonObject dock: JsonObject {
-                    property string position: "bottom"
-                    property list<string> items: ["apps"]
-                    property list<string> pinnedApps: []
-                    property bool autoHide: false
-                    property string preview: "live" // "live" | "static" | "off"
-                    property int previewMaxWindows: 3
-                }
-                property JsonObject topbar: JsonObject {
-                    property list<string> left: ["workspaces"]
-                    property list<string> center: ["clock"]
-                    property list<string> right: ["player", "memory", "network", "bluetooth", "volume"]
-                    property int memoryPollMs: 5000
-                    property string mode: "bar" // "bar" | "island"
-                }
-            }
-
-            property JsonObject modules: JsonObject {
-                property JsonObject player: JsonObject {
-                    property string variant: "full"
-                    property bool visualizer: true
-                }
-                property JsonObject speech: JsonObject {
-                    property bool enabled: false
-                    property string socketPath: ""
-                }
-                property JsonObject wallpaper: JsonObject {
-                    property bool enabled: false
-                    property string directory: ""
-                    property string cacheDir: ""
-                    // false = square cards, which avoids the offscreen layers + mask
-                    // used for rounded corners (cheaper on low-memory machines).
-                    property bool roundedCards: true
-                }
-                property JsonObject island: JsonObject {
-                    property int autoCollapseMs: 2500
-                    property bool expandOnHover: false // hover also opens it (click always does)
-                    property bool closeOnLeave: false // close shortly after the cursor leaves
-                    property bool autoHide: false // hide until the cursor reaches the top-center of the screen
-                    property string monitor: "" // "" = first screen
-                    property bool reserveSpace: false // keep windows below the idle pill (ignored with autoHide)
-                    property list<string> events: ["player", "volume", "network"]
-                    property bool showTranscript: true // live speech-to-text next to the waveform while dictating
-                    property bool showWorkspace: true // workspace number badge in the collapsed island
-                    property bool wallpaperInIsland: false // open the wallpaper picker inside the island instead of the overlay
-                }
-                property JsonObject workspaces: JsonObject {
-                    property int defaultCount: 5
-                    property int maxCount: 10
-                }
-            }
-
-            // One-switch memory/CPU presets. Every field besides `profile` is an optional
-            // override (null = use the profile preset, or the regular setting for "full").
-            property JsonObject performance: JsonObject {
-                property string profile: "full" // "full" | "balanced" | "lite"
-                property var dockPreview: null // "live" | "static" | "off"
-                property var dockPreviewMaxWindows: null
-                property var screens: null // list: ["all"] | ["primary"] | monitor names (dock only)
-                property JsonObject player: JsonObject {
-                    property var visualizer: null
-                }
-                property JsonObject wallpaper: JsonObject {
-                    property var animatedPreview: null
-                    property var thumbWorkers: null
-                    property var maxSourcePixels: null
-                }
-                property JsonObject topbar: JsonObject {
-                    property var memoryPollMs: null
-                }
-            }
-
-            property JsonObject appearance: JsonObject {
-                property JsonObject animation: JsonObject {
-                    property int instant: 80
-                    property int fast: 120
-                    property int normal: 200
-                    property int medium: 300
-                    property int slow: 800
-                    property int playerProgress: 900
-                    property int marqueePause: 1500
-                }
-                property JsonObject animationCurves: JsonObject {
-                    property int linear: Easing.Linear
-                    property int inOutQuad: Easing.InOutQuad
-                    property int inCubic: Easing.InCubic
-                    property int outCubic: Easing.OutCubic
-                }
-                property JsonObject fonts: JsonObject {
-                    property string primary: "JetBrainsMono Nerd Font"
-                    property JsonObject sizes: JsonObject {
-                        property int xs: 8
-                        property int sm: 12
-                        property int md: 13
-                        property int base: 14
-                    }
-                }
-                property JsonObject colors: JsonObject {
-                    property string transparent: "transparent"
-
-                    property string shellSurface: "#9e141212"
-                    property string shellSurfaceElevated: "#b8141212"
-
-                    property string textPrimary: "#ffffff"
-                    property string textSecondary: "#c4c4c4"
-                    property string textMuted: "#a0a0a0"
-                    property string textDisabled: "#4cffffff"
-                    property string textOnLight: "#505050"
-
-                    property string stateDanger: "#FF8080"
-
-                    property string hoverSoft: "#1fffffff"
-                    property string hoverStrong: "#29ffffff"
-
-                    property string indicatorActive: "#e6ffffff"
-                    property string indicatorInactive: "#73ffffff"
-
-                    property string cardPlaceholder: "#14ffffff"
-                    property string scrim: "#66000000"
-                }
-                property JsonObject sizing: JsonObject {
-                    property JsonObject dock: JsonObject {
-                        property int panelHeight: 84
-                        property int bottomMargin: 14
-                        property int radius: 18
-                        property JsonObject padding: JsonObject {
-                            property int top: 1
-                            property int bottom: 4
-                            property int left: 14
-                            property int right: 14
-                        }
-                        property int previewRadius: 14
-                        property JsonObject icons: JsonObject {
-                            property int size: 46
-                            property int spacing: 12
-                            property int hoverPadding: 5
-                            property int hoverRadius: 13
-                        }
-                    }
-                    property JsonObject topbar: JsonObject {
-                        property int cardRadius: 15
-                        property int workspaceButtonFocusedSize: 13
-                        property int workspaceButtonIdleSize: 8
-                    }
-                    property JsonObject island: JsonObject {
-                        property int idleHeight: 34
-                        property int idleWidth: 120
-                        property int hiddenHeight: 4
-                        property int hotspotWidth: 360
-                        property int radius: 20
-                        property int padding: 18
-                        property int maxWidth: 440
-                        property int openMargin: 10
-                        property int flare: 12 // concave "wave" where the island meets the top edge
-                    }
-                    property JsonObject wallpaper: JsonObject {
-                        property int overlayWidth: 1000
-                        property int overlayHeight: 550
-                        property int overlayRadius: 15
-                        property int itemWidth: 200
-                        property int itemHeight: 500
-                        property int itemRadius: 12
-                    }
-                }
-            }
         }
     }
 }

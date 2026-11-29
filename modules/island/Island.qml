@@ -74,7 +74,7 @@ PanelWindow {
     // Debounces hiding so a brief mouse-out doesn't flicker the island away.
     Timer {
         id: hideTimer
-        interval: Appearance.animation.medium
+        interval: Appearance.animation.hideDelay
         onTriggered: root.revealed = false
     }
 
