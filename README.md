@@ -20,15 +20,15 @@ Yoru is a custom desktop shell for [Hyprland](https://hyprland.org/), built enti
 
 | Dynamic Island and dock | Wallpaper picker in the Island |
 |:---:|:---:|
-| <img src="assets/screenshots/shell/island-desktop.webp" alt="Desktop with the Dynamic Island and the dock" /> | <img src="assets/screenshots/shell/island-wallpaper-picker.webp" alt="Wallpaper picker opened inside the Dynamic Island" /> |
+| <img width="400" src="assets/screenshots/shell/island-desktop.webp" alt="Desktop with the Dynamic Island and the dock" /> | <img width="400" src="assets/screenshots/shell/island-wallpaper-picker.webp" alt="Wallpaper picker opened inside the Dynamic Island" /> |
 
 | Top bar | Player widget |
 |:---:|:---:|
-| <img src="assets/screenshots/shell/overview.png" alt="Top bar overview" /> | <img src="assets/screenshots/shell/player.png" alt="Player widget" /> |
+| <img width="400" src="assets/screenshots/shell/overview.png" alt="Top bar overview" /> | <img width="400" src="assets/screenshots/shell/player.png" alt="Player widget" /> |
 
 | Voice dictation | Wallpaper picker |
 |:---:|:---:|
-| <img src="assets/screenshots/shell/transcription.png" alt="Voice dictation" /> | <img src="assets/screenshots/shell/wallpaper-picker.png" alt="Wallpaper picker overlay" /> |
+| <img width="400" src="assets/screenshots/shell/transcription.png" alt="Voice dictation" /> | <img width="400" src="assets/screenshots/shell/wallpaper-picker.png" alt="Wallpaper picker overlay" /> |
 
 </div>
 
@@ -40,23 +40,23 @@ Every option is configured from the Settings window (`Super + ,`), with themes, 
 
 | Dynamic Island | Appearance and themes |
 |:---:|:---:|
-| <img src="assets/screenshots/settings/island.webp" alt="Dynamic Island settings" /> | <img src="assets/screenshots/settings/appearance.webp" alt="Appearance settings with the Midnight theme" /> |
+| <img width="400" src="assets/screenshots/settings/island.webp" alt="Dynamic Island settings" /> | <img width="400" src="assets/screenshots/settings/appearance.webp" alt="Appearance settings with the Midnight theme" /> |
 
 | Profile | Displays |
 |:---:|:---:|
-| <img src="assets/screenshots/settings/profile.webp" alt="Profile settings with a GitHub avatar" /> | <img src="assets/screenshots/settings/displays.webp" alt="Display settings with the Graphite theme" /> |
+| <img width="400" src="assets/screenshots/settings/profile.webp" alt="Profile settings with a GitHub avatar" /> | <img width="400" src="assets/screenshots/settings/displays.webp" alt="Display settings with the Graphite theme" /> |
 
 | Dock | Player |
 |:---:|:---:|
-| <img src="assets/screenshots/settings/dock.webp" alt="Dock settings with pinned apps" /> | <img src="assets/screenshots/settings/player.webp" alt="Player settings with the Spotify now playing card" /> |
+| <img width="400" src="assets/screenshots/settings/dock.webp" alt="Dock settings with pinned apps" /> | <img width="400" src="assets/screenshots/settings/player.webp" alt="Player settings with the Spotify now playing card" /> |
 
 | Performance | Sound |
 |:---:|:---:|
-| <img src="assets/screenshots/settings/performance.webp" alt="Performance profiles" /> | <img src="assets/screenshots/settings/sound.webp" alt="Sound settings with per-app volume" /> |
+| <img width="400" src="assets/screenshots/settings/performance.webp" alt="Performance profiles" /> | <img width="400" src="assets/screenshots/settings/sound.webp" alt="Sound settings with per-app volume" /> |
 
 | Keyboard shortcuts | Em português |
 |:---:|:---:|
-| <img src="assets/screenshots/settings/shortcuts.webp" alt="Keyboard shortcuts with the Solid theme" /> | <img src="assets/screenshots/settings/island-pt-br.webp" alt="Settings window in Brazilian Portuguese" /> |
+| <img width="400" src="assets/screenshots/settings/shortcuts.webp" alt="Keyboard shortcuts with the Solid theme" /> | <img width="400" src="assets/screenshots/settings/island-pt-br.webp" alt="Settings window in Brazilian Portuguese" /> |
 
 </div>
 
