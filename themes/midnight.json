@@ -1,0 +1,13 @@
+{
+  "name": "Midnight",
+  "version": 1,
+  "wallpaper": "",
+  "colors": {
+    "shellSurface": "#a30d1424",
+    "shellSurfaceElevated": "#bd121c33",
+    "windowSurface": "#ee0c1220",
+    "sidebarSurface": "#0a8fb4ff",
+    "cardSurface": "#0e8fb4ff",
+    "popoverSurface": "#1a2438"
+  }
+}

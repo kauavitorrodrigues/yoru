@@ -1,13 +1,21 @@
+import QtQuick
 import "modules/topbar"
 import "modules/island"
 import "modules/dock"
 import "modules/wallpaper"
 import "modules/wallpaper/state"
+import "modules/settings"
+import "modules/settings/state"
 import "controllers"
 import "services"
 import Quickshell
 
 ShellRoot {
+    // Instantiate the image cache at startup so it warms the profile avatar.
+    QtObject {
+        Component.onCompleted: ImageCache.warm(Settings.profile.avatar)
+    }
+
     LazyLoader {
         active: Settings.layout.topbar.mode !== "island"
         component: TopBar {}
@@ -37,5 +45,18 @@ ShellRoot {
     LazyLoader {
         active: Settings.modules.wallpaper.enabled
         component: WallpaperController {}
+    }
+
+    SettingsController {}
+
+    ThemeController {}
+
+    BluetoothController {}
+
+    DisplayController {}
+
+    LazyLoader {
+        active: SettingsState.loaded
+        component: SettingsWindow {}
     }
 }
