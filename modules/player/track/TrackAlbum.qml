@@ -8,6 +8,9 @@ Item {
     property real size: 30
     property bool minimal: false
 
+    // https art goes through the disk cache; anything else is used as given.
+    readonly property string art: ImageCache.source(PlayerService.artUrl) || PlayerService.artUrl
+
     implicitWidth: size
     implicitHeight: size
 
@@ -36,7 +39,7 @@ Item {
             fillMode: Image.PreserveAspectCrop
             cache: false
             asynchronous: true
-            source: PlayerService.artUrl
+            source: root.art
         }
 
         Image {
@@ -50,11 +53,11 @@ Item {
         }
 
         Connections {
-            function onArtUrlChanged() {
-                imgB.source = PlayerService.artUrl;
+            function onArtChanged() {
+                imgB.source = root.art;
             }
 
-            target: PlayerService
+            target: root
         }
 
         Connections {
