@@ -1,6 +1,6 @@
-# Yoru
-
 <div align="center">
+
+# Yoru
 
 ### A minimal desktop shell for Wayland
 
