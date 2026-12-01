@@ -37,7 +37,7 @@ PanelWindow {
     readonly property bool hovered: pillHover.hovered
     readonly property bool recording: SpeechState.state === "recording"
     readonly property bool opened: open || (cfg.expandOnHover && hovered)
-    // albq: one island per monitor. shell.qml passes the screen; IPC and the
+    // One island per monitor. shell.qml passes the screen; IPC and the
     // wallpaper picker only live on the island of the focused monitor.
     property var targetScreen: Quickshell.screens.find(s => s.name === cfg.monitor) ?? Quickshell.screens[0]
     readonly property var hyprMonitor: Hyprland.monitorFor(targetScreen)
