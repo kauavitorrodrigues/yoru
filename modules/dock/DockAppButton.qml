@@ -87,7 +87,7 @@ Button {
         sourceComponent: IconImage {
             readonly property string guessedIcon: AppSearch.guessIcon(appToplevel?.appId)
             // Desktop entries may declare an absolute file path instead of a theme icon name.
-            source: guessedIcon.startsWith("/") ? "file://" + guessedIcon : Quickshell.iconPath(guessedIcon, "image-missing")
+            source: guessedIcon.startsWith("/") ? "file://" + guessedIcon.split("/").map(encodeURIComponent).join("/") : Quickshell.iconPath(guessedIcon, "image-missing")
             implicitSize: root.iconSize
         }
 
