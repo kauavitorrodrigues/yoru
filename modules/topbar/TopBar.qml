@@ -7,6 +7,7 @@ import qs.services
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Hyprland
 
 PanelWindow {
     id: root
@@ -193,8 +194,9 @@ PanelWindow {
         }
     }
 
+    // The live transcript shows only on the bar of the focused monitor.
     LazyLoader {
-        active: Settings.modules.speech.enabled
+        active: Settings.modules.speech.enabled && Hyprland.focusedMonitor?.name === root.screen?.name
         component: TranscriptOverlay {
             anchorWindow: root
             maxWidth: root.speechIndicatorWidth * 1.75
