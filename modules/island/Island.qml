@@ -37,9 +37,14 @@ PanelWindow {
     readonly property bool hovered: pillHover.hovered
     readonly property bool recording: SpeechState.state === "recording"
     readonly property bool opened: open || (cfg.expandOnHover && hovered)
-    readonly property int workspaceId: Hyprland.focusedWorkspace?.id ?? 1
+    // One island per monitor. shell.qml passes the screen; the wallpaper
+    // picker only lives on the island of the focused monitor (IPC is in shell.qml).
+    property var targetScreen: Quickshell.screens[0]
+    readonly property var hyprMonitor: Hyprland.monitorFor(targetScreen)
+    readonly property bool onFocusedMonitor: Hyprland.focusedMonitor?.name === targetScreen?.name
+    readonly property int workspaceId: hyprMonitor?.activeWorkspace?.id ?? 1
 
-    readonly property bool wallpaperPicker: cfg.wallpaperInIsland && Settings.modules.wallpaper.enabled && WallpaperState.visible
+    readonly property bool wallpaperPicker: onFocusedMonitor && cfg.wallpaperInIsland && Settings.modules.wallpaper.enabled && WallpaperState.visible
 
     readonly property string targetView: {
         if (wallpaperPicker)
@@ -138,7 +143,7 @@ PanelWindow {
         }
     }
 
-    screen: Quickshell.screens.find(s => s.name === cfg.monitor) ?? Quickshell.screens[0]
+    screen: targetScreen
     color: "transparent"
     // Keyboard focus only while the wallpaper picker needs arrow keys / Enter / Esc.
     focusable: wallpaperPicker
@@ -181,20 +186,6 @@ PanelWindow {
         interval: 900
         running: root.open && !root.hovered && root.cfg.closeOnLeave
         onTriggered: root.open = false
-    }
-
-    IpcHandler {
-        target: "island"
-
-        function toggle(): void {
-            root.open = !root.open;
-        }
-        function expand(): void {
-            root.open = true;
-        }
-        function collapse(): void {
-            root.open = false;
-        }
     }
 
     // --- Event sources -----------------------------------------------------
