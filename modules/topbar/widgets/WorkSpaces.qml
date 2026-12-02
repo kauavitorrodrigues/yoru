@@ -11,7 +11,10 @@ Item {
 
     readonly property int defaultWorkspaceCount: Math.max(1, Settings.modules.workspaces.defaultCount ?? 5)
     readonly property int maxWorkspaceCount: Math.max(root.defaultWorkspaceCount, Settings.modules.workspaces.maxCount ?? 10)
-    readonly property int focusedWorkspaceId: Hyprland.focusedWorkspace?.id ?? 1
+    // Active workspace of the monitor this bar lives on (one bar per monitor),
+    // not the globally focused one.
+    readonly property var hyprMonitor: Hyprland.monitorFor(QsWindow.window?.screen)
+    readonly property int focusedWorkspaceId: hyprMonitor?.activeWorkspace?.id ?? 1
     readonly property int workspaceCount: Math.min(
         root.maxWorkspaceCount,
         Math.max(root.defaultWorkspaceCount, root.focusedWorkspaceId)
@@ -40,7 +43,7 @@ Item {
                 required property int index
 
                 readonly property int wsId: index + 1
-                readonly property bool focused: Hyprland.focusedWorkspace?.id === wsId
+                readonly property bool focused: root.focusedWorkspaceId === wsId
 
                 implicitWidth: 40
                 implicitHeight: 25
